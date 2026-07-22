@@ -1,0 +1,287 @@
+import React, { useState, useEffect } from 'react'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
+import { motion, AnimatePresence } from 'framer-motion'
+import {
+  MapPin,
+  User,
+  LogOut,
+  Bell,
+  Sun,
+  Moon,
+  ChevronDown,
+  X,
+  ShieldCheck,
+  Star
+} from 'lucide-react'
+import { useAuthStore } from '@/store/authStore'
+import { useThemeStore } from '@/store/themeStore'
+
+interface SidebarLayoutProps {
+  children: React.ReactNode
+}
+
+export default function SidebarLayout({ children }: Readonly<SidebarLayoutProps>) {
+  const { user, loginMock, logout } = useAuthStore()
+  const { theme, toggleTheme } = useThemeStore()
+  const [profileDropdownOpen, setProfileDropdownOpen] = useState(false)
+  const [notificationsOpen, setNotificationsOpen] = useState(false)
+  const [showLocationSelect, setShowLocationSelect] = useState(false)
+  const [detectedLocation, setDetectedLocation] = useState('Detecting...')
+  const [locationLoading, setLocationLoading] = useState(true)
+  const navigate = useNavigate()
+  const location = useLocation()
+
+  useEffect(() => {
+    if ('geolocation' in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          try {
+            const { latitude, longitude } = position.coords
+            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`)
+            const data = await res.json()
+            const city = data.address?.city || data.address?.town || data.address?.village || data.address?.state_district || 'Unknown'
+            const state = data.address?.state || ''
+            const stateCode = state.slice(0, 2).toUpperCase()
+            setDetectedLocation(`${city}, ${stateCode}`)
+          } catch {
+            setDetectedLocation('Bangalore, KA')
+          } finally {
+            setLocationLoading(false)
+          }
+        },
+        () => {
+          setDetectedLocation('Bangalore, KA')
+          setLocationLoading(false)
+        },
+        { timeout: 5000 }
+      )
+    } else {
+      setDetectedLocation('Bangalore, KA')
+      setLocationLoading(false)
+    }
+  }, [])
+
+  // Dynamic Navigation based on Role
+  const getNavItems = () => {
+    const role = user?.role || 'user'
+    
+    if (role === 'admin') {
+      return [
+        { label: 'Admin Portal', path: '/admin' },
+        { label: 'Platform Bookings', path: '/admin' },
+        { label: 'Settings', path: '/settings' }
+      ]
+    }
+    
+    if (role === 'technician') {
+      return [
+        { label: 'Pro Console', path: '/pro-dashboard' },
+        { label: 'Availability', path: '/pro-dashboard' },
+        { label: 'Settings', path: '/settings' }
+      ]
+    }
+    
+    return [
+      { label: 'Dashboard', path: '/dashboard' },
+      { label: 'AI Diagnosis', path: '/diagnose' },
+      { label: 'Book a Pro', path: '/booking' },
+      { label: 'Home Health & IoT', path: '/home-health' },
+      { label: 'My Properties', path: '/profile' },
+      { label: 'Settings', path: '/settings' }
+    ]
+  }
+
+  const navItems = getNavItems()
+
+  const handleRoleChange = async (role: 'user' | 'technician' | 'admin') => {
+    setProfileDropdownOpen(false)
+    await loginMock(role)
+    if (role === 'admin') navigate('/admin')
+    else if (role === 'technician') navigate('/pro-dashboard')
+    else navigate('/dashboard')
+  }
+
+  const handleLogout = async () => {
+    setProfileDropdownOpen(false)
+    await logout()
+    navigate('/')
+  }
+
+  return (
+    <div className="min-h-screen bg-[#FAF9F6] text-[#111111] flex flex-col font-sans transition-colors duration-200">
+      
+      {/* ── LUXURY BRAND STICKY HEADER (Gucci Style) ── */}
+      <header className="border-b border-border/40 bg-[#FAF9F6] sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          
+          {/* Left Utilities: Location Selector */}
+          <div className="flex items-center gap-4 text-[10px] font-bold tracking-[0.2em] uppercase">
+            <div className="flex items-center gap-1 text-[#111111]">
+              <MapPin className="w-3.5 h-3.5" />
+              {locationLoading ? (
+                <span className="animate-pulse">Detecting...</span>
+              ) : (
+                <span>{detectedLocation}</span>
+              )}
+            </div>
+          </div>
+
+          {/* Center Brand Title */}
+          <div className="absolute left-1/2 -translate-x-1/2 text-center">
+            <Link to="/" className="font-luxury text-2xl tracking-[0.25em] font-black text-black">
+              FIXIT
+            </Link>
+          </div>
+
+          {/* Right Actions: Theme Toggle, Notifications, Profile Dropdown */}
+          <div className="flex items-center gap-3">
+            
+            {/* Theme Toggle */}
+            <button
+              onClick={toggleTheme}
+              className="p-1.5 rounded-full hover:bg-muted transition text-black"
+              title="Toggle theme"
+            >
+              {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+            </button>
+
+            {/* Notification Bell */}
+            <div className="relative">
+              <button
+                onClick={() => setNotificationsOpen(!notificationsOpen)}
+                className="p-1.5 rounded-full hover:bg-muted transition relative text-black"
+              >
+                <Bell className="w-4 h-4" />
+                <span className="absolute top-1 right-1 w-1.5 h-1.5 bg-red-500 rounded-full"></span>
+              </button>
+
+              <AnimatePresence>
+                {notificationsOpen && (
+                  <>
+                    <div className="fixed inset-0 z-30" onClick={() => setNotificationsOpen(false)} />
+                    <motion.div
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.2 }}
+                      className="absolute right-0 mt-2 w-80 bg-white border border-border shadow-2xl rounded-2xl p-4 z-40 text-foreground"
+                    >
+                      <h3 className="font-bold text-xs mb-3 uppercase tracking-wider">Notifications</h3>
+                      <div className="flex flex-col gap-2 max-h-60 overflow-y-auto text-xs font-semibold text-muted-foreground">
+                        <div className="p-2 bg-muted/40 border border-border rounded-xl">
+                          <p className="text-foreground">🛠️ Booking Confirmed</p>
+                          <p className="text-[10px] mt-0.5">Technician Rajesh will arrive at 10:00 AM.</p>
+                        </div>
+                        <div className="p-2 bg-muted/40 border border-border rounded-xl">
+                          <p className="text-foreground">💡 Smart Sensor Warning</p>
+                          <p className="text-[10px] mt-0.5">Energy overload threshold warnings flagged.</p>
+                        </div>
+                      </div>
+                    </motion.div>
+                  </>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Profile Dropdown */}
+            {user && (
+              <div className="relative">
+                <button
+                  onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
+                  className="flex items-center gap-1 hover:bg-muted p-1 rounded-full transition"
+                >
+                  <div className="w-7 h-7 bg-primary/10 rounded-full flex items-center justify-center text-primary shrink-0">
+                    <User className="w-4 h-4" />
+                  </div>
+                  <ChevronDown className="w-3.5 h-3.5 text-muted-foreground" />
+                </button>
+
+                <AnimatePresence>
+                  {profileDropdownOpen && (
+                    <>
+                      <div className="fixed inset-0 z-30" onClick={() => setProfileDropdownOpen(false)} />
+                      <motion.div
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        transition={{ duration: 0.2 }}
+                        className="absolute right-0 mt-2 w-56 bg-white border border-border shadow-2xl rounded-2xl py-2 z-40 text-foreground"
+                      >
+                        <div className="px-4 py-2 border-b border-border">
+                          <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Logged in as</p>
+                          <p className="text-xs font-bold truncate mt-0.5">{user.displayName}</p>
+                        </div>
+
+                        <div className="px-4 py-1.5 text-[9px] font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 my-1">
+                          Select Sandbox Role
+                        </div>
+
+                        <button
+                          onClick={() => handleRoleChange('user')}
+                          className={`w-full text-left px-4 py-2 text-xs font-bold hover:bg-muted transition flex items-center justify-between ${user.role === 'user' ? 'text-primary' : ''}`}
+                        >
+                          Client Portal
+                          {user.role === 'user' && <span className="w-1.5 h-1.5 bg-primary rounded-full" />}
+                        </button>
+
+                        <button
+                          onClick={() => handleRoleChange('technician')}
+                          className={`w-full text-left px-4 py-2 text-xs font-bold hover:bg-muted transition flex items-center justify-between ${user.role === 'technician' ? 'text-primary' : ''}`}
+                        >
+                          Technician Portal
+                          {user.role === 'technician' && <span className="w-1.5 h-1.5 bg-primary rounded-full" />}
+                        </button>
+
+                        <button
+                          onClick={() => handleRoleChange('admin')}
+                          className={`w-full text-left px-4 py-2 text-xs font-bold hover:bg-muted transition flex items-center justify-between ${user.role === 'admin' ? 'text-primary' : ''}`}
+                        >
+                          Platform Admin
+                          {user.role === 'admin' && <span className="w-1.5 h-1.5 bg-primary rounded-full" />}
+                        </button>
+
+                        <div className="border-t border-border my-1" />
+
+                        <button
+                          onClick={handleLogout}
+                          className="w-full text-left px-4 py-2 text-xs font-bold text-red-600 hover:bg-red-50 transition flex items-center gap-1.5"
+                        >
+                          <LogOut className="w-3.5 h-3.5" /> Logout
+                        </button>
+                      </motion.div>
+                    </>
+                  )}
+                </AnimatePresence>
+              </div>
+            )}
+
+          </div>
+        </div>
+
+        {/* Dynamic Centered Navigation Sub-Links */}
+        <nav className="border-t border-border/30 bg-[#FAF9F6]">
+          <div className="max-w-4xl mx-auto px-6 py-2.5 flex justify-center gap-8 md:gap-12 text-[10px] font-bold tracking-[0.2em] uppercase text-black">
+            {navItems.map((item) => {
+              const isActive = location.pathname === item.path
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`transition hover:text-primary ${isActive ? 'text-primary border-b border-primary pb-0.5' : ''}`}
+                >
+                  {item.label}
+                </Link>
+              )
+            })}
+          </div>
+        </nav>
+      </header>
+
+      {/* ── Main View Container ── */}
+      <main className="flex-1 max-w-6xl w-full mx-auto p-6 md:p-10 z-10">
+        {children}
+      </main>
+
+    </div>
+  )
+}

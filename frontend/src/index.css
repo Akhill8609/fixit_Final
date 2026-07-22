@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-background: #f7f6fb;
+  --color-foreground: #14121f;
+  --color-card: #ffffff;
+  --color-card-foreground: #14121f;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #14121f;
+  --color-primary: #6d28d9;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f1eff9;
+  --color-secondary-foreground: #3d3653;
+  --color-muted: #f1eff9;
+  --color-muted-foreground: #5c5869;
+  --color-accent: #f97316;
+  --color-accent-foreground: #ffffff;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #e7e4f2;
+  --color-input: #e7e4f2;
+  --color-ring: #6d28d9;
+
+  --radius-lg: 0.5rem;
+  --radius-md: calc(0.5rem - 2px);
+  --radius-sm: calc(0.5rem - 4px);
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  .dark {
+    --color-background: #0b0a12;
+    --color-foreground: #e5e2f0;
+    --color-card: #15131f;
+    --color-card-foreground: #e5e2f0;
+    --color-popover: #15131f;
+    --color-popover-foreground: #e5e2f0;
+    --color-primary: #8b5cf6;
+    --color-primary-foreground: #0b0a12;
+    --color-secondary: #1f1d2b;
+    --color-secondary-foreground: #c4c1d1;
+    --color-muted: #1f1d2b;
+    --color-muted-foreground: #b0aebf;
+    --color-accent: #fb923c;
+    --color-accent-foreground: #0b0a12;
+    --color-destructive: #f87171;
+    --color-destructive-foreground: #0b0a12;
+    --color-border: #262336;
+    --color-input: #262336;
+    --color-ring: #8b5cf6;
+  }
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+  }
+  
+  .font-luxury {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent;
+  }
+
+  .glow {
+    @apply absolute inset-0 rounded-full blur-3xl;
+  }
+
+  .glow-sm {
+    @apply absolute inset-0 rounded-full blur-2xl;
+  }
+}
+
+@media print {
+  .no-print,
+  aside,
+  header,
+  .lg\:col-span-5,
+  button,
+  .border-t.border-border\/40 {
+    display: none !important;
+  }
+  
+  body, html {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+  }
+  
+  .lg\:col-span-7 {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+}
