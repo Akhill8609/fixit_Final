@@ -85,47 +85,50 @@ export default function VoiceRecorder({ onTranscript }: Readonly<VoiceRecorderPr
   }, [isRecording])
 
   return (
-    <div className="flex flex-col gap-3 p-4 bg-muted/30 border border-border rounded-2xl">
-      <div className="flex justify-between items-center">
-        <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Voice Description</span>
-        {isRecording && (
-          <span className="text-[10px] bg-red-500/10 text-red-500 border border-red-500/20 px-2 py-0.5 rounded-full font-bold animate-pulse">
-            Listening
-          </span>
-        )}
-      </div>
+    <div 
+      className={`border border-border/60 p-5 rounded-none flex items-center gap-5 transition duration-300 ${isRecording ? 'bg-red-500/5 border-red-500/30' : 'bg-[#FAF9F6] hover:border-black'}`}
+    >
+      {/* Record Button */}
+      <button
+        type="button"
+        onClick={toggleRecording}
+        className={`w-14 h-14 rounded-none flex items-center justify-center transition shrink-0 border ${
+          isRecording 
+            ? 'bg-red-500 border-red-500 text-white animate-pulse' 
+            : 'bg-black border-black text-white hover:bg-transparent hover:text-black'
+        }`}
+        title={isRecording ? "Stop recording" : "Record voice"}
+      >
+        {isRecording ? <Square className="w-5 h-5 fill-current" /> : <Mic className="w-5 h-5" />}
+      </button>
 
-      <div className="flex items-center gap-4">
-        {/* Waveform indicator */}
-        <div className="flex-1 h-8 bg-background border border-border rounded-xl flex items-center justify-center gap-1 px-4 overflow-hidden">
-          {isRecording ? (
-            waveHeights.map((h, i) => (
-              <div 
-                key={i} 
-                className="w-1 bg-primary rounded-full transition-all duration-75"
-                style={{ height: `${h}px` }}
-              />
-            ))
-          ) : (
-            <span className="text-xs text-muted-foreground font-semibold flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-primary" /> Click mic to record sound description
+      {/* Status indicator */}
+      <div className="flex-1 flex flex-col justify-center h-14">
+        {isRecording ? (
+          <div className="flex flex-col gap-2 justify-center h-full">
+            <span className="text-[10px] text-red-500 font-bold uppercase tracking-[0.2em]">
+              Listening...
             </span>
-          )}
-        </div>
-
-        {/* Record Button */}
-        <button
-          type="button"
-          onClick={toggleRecording}
-          className={`w-12 h-12 rounded-full flex items-center justify-center transition shrink-0 shadow-sm ${
-            isRecording 
-              ? 'bg-red-500 hover:bg-red-600 text-white' 
-              : 'bg-primary hover:bg-primary/95 text-primary-foreground'
-          }`}
-          title={isRecording ? "Stop recording" : "Record voice"}
-        >
-          {isRecording ? <Square className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
-        </button>
+            <div className="flex items-end gap-1 h-6">
+              {waveHeights.map((h, i) => (
+                <div 
+                  key={i} 
+                  className="w-1.5 bg-red-500 transition-all duration-75"
+                  style={{ height: `${h}px` }}
+                />
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-1.5 justify-center h-full">
+            <span className="text-xs font-bold uppercase tracking-wider text-black">
+              Smart Voice Diagnostics
+            </span>
+            <span className="text-[10px] text-muted-foreground font-semibold flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-primary" /> Tap microphone to describe the issue out loud
+            </span>
+          </div>
+        )}
       </div>
     </div>
   )
