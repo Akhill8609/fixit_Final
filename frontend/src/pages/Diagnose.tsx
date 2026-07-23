@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import axios from 'axios'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { 
   Upload, 
   Sparkles, 
@@ -91,6 +92,9 @@ export default function Diagnose() {
   const [result, setResult] = useState<DiagnosisResult | null>(null)
   const [loadingMsgIdx, setLoadingMsgIdx] = useState(0)
 
+  const { t, i18n } = useTranslation()
+  const navigate = useNavigate()
+
   // AI Chat Follow-up states
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([])
   const [chatInput, setChatInput] = useState('')
@@ -177,6 +181,7 @@ export default function Diagnose() {
         formData.append("image", imageFiles[0])
       }
       formData.append("description", description)
+      formData.append("language", i18n.language)
 
       const response = await axios.post(`${API_BASE}/api/diagnose`, formData, {
         headers: { "Content-Type": "multipart/form-data" }
@@ -212,7 +217,8 @@ export default function Diagnose() {
     try {
       const res = await axios.post(`${API_BASE}/api/ai-chat`, {
         messages: updatedMessages,
-        issue_context: result ? `${result.category} - ${result.issue}: ${result.root_cause}` : description
+        issue_context: result ? `${result.category} - ${result.issue}: ${result.root_cause}` : description,
+        language: i18n.language
       })
       if (res.data?.reply) {
         setChatMessages(prev => [...prev, { role: 'assistant', content: res.data.reply }])
@@ -250,11 +256,13 @@ export default function Diagnose() {
       <div className="flex flex-col gap-8 max-w-6xl">
         
         {/* Page Header */}
-        <div className="text-center py-6 border-b border-border/40 max-w-xl mx-auto flex flex-col gap-2">
-          <span className="text-[10px] uppercase font-bold tracking-[0.25em] text-primary">Groq AI Powered</span>
-          <h1 className="font-luxury text-3xl font-black text-black">AI DIAGNOSIS</h1>
-          <p className="text-xs text-muted-foreground font-semibold leading-relaxed">
-            Upload images, voice notes, or text details to perform instant root-cause inspection and repair quotes.
+        <div className="max-w-4xl mx-auto flex flex-col items-center justify-center h-full text-center px-4">
+          <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-primary mb-2 bg-primary/10 px-3 py-1">GROQ AI POWERED</span>
+          <h1 className="font-luxury text-4xl md:text-5xl font-black tracking-[0.1em] text-black mb-4 uppercase">
+            {t('diagnose.title')}
+          </h1>
+          <p className="text-xs font-semibold text-muted-foreground max-w-lg tracking-wider">
+            {t('diagnose.subtitle')}
           </p>
         </div>
 
@@ -262,16 +270,16 @@ export default function Diagnose() {
           
           {/* ── Input Section (Form) ── */}
           <div className="lg:col-span-5 bg-white border border-border/60 p-6 rounded-none flex flex-col gap-6">
-            <h3 className="font-luxury text-sm font-black tracking-widest border-b border-border/40 pb-3">Input Parameters</h3>
+            <h3 className="font-luxury text-sm font-black tracking-widest border-b border-border/40 pb-3">{t('diagnose.input_params')}</h3>
 
             {/* Photo Uploader */}
             <div className="flex flex-col gap-3">
-              <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground">Upload Photos (Optional)</label>
+              <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground">{t('diagnose.upload_photos')}</label>
               
               {previews.length < 3 && (
                 <label className="border-2 border-dashed border-border/80 hover:border-black p-6 rounded-none flex flex-col items-center justify-center cursor-pointer transition bg-[#FAF9F6]">
                   <Upload className="w-6 h-6 text-black/50 mb-2" />
-                  <span className="text-xs font-bold text-black uppercase tracking-wider">Select Files</span>
+                  <span className="text-xs font-bold text-black uppercase tracking-wider">{t('diagnose.select_files')}</span>
                   <span className="text-[9px] text-muted-foreground mt-0.5 font-semibold">JPEG, PNG, WebP up to 5MB</span>
                   <input 
                     type="file" 
@@ -309,7 +317,7 @@ export default function Diagnose() {
 
             {/* Text description */}
             <div className="flex flex-col gap-2">
-              <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground">Context Details</label>
+              <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground">{t('diagnose.context_details')}</label>
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
@@ -320,7 +328,7 @@ export default function Diagnose() {
 
             {/* Voice Recording Assistant */}
             <div className="flex flex-col gap-2">
-              <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground">Voice Description</label>
+              <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground">{t('diagnose.voice_desc')}</label>
               <VoiceRecorder onTranscript={(text) => setDescription(prev => prev ? `${prev} ${text}` : text)} />
             </div>
 
@@ -347,25 +355,25 @@ export default function Diagnose() {
               <button
                 type="button"
                 onClick={handleSubmit}
-                disabled={loading || (previews.length === 0 && !description.trim())}
-                className="flex-1 bg-black text-white hover:bg-gray-900 border border-black font-bold text-[10px] tracking-[0.2em] uppercase py-3.5 px-6 transition disabled:opacity-40 flex items-center justify-center gap-2"
+                disabled={loading || (imageFiles.length === 0 && !description.trim())}
+                className="flex-1 bg-black text-white hover:bg-black/90 font-bold text-[10px] tracking-[0.2em] uppercase py-3 rounded-none disabled:opacity-50 transition flex items-center justify-center gap-2"
               >
                 <Sparkles className="w-4 h-4" />
-                {loading ? "Analyzing with Groq..." : "Diagnose Issue"}
+                {t('diagnose.btn_diagnose')}
               </button>
             </div>
           </div>
 
           {/* ── Diagnostic Results (Output) ── */}
           <div className="lg:col-span-7 bg-white border border-border/60 p-6 rounded-none min-h-[400px] flex flex-col gap-6">
-            <h3 className="font-luxury text-sm font-black tracking-widest border-b border-border/40 pb-3">Analysis Summary</h3>
+            <h3 className="font-luxury text-sm font-black tracking-widest border-b border-border/40 pb-3">{t('diagnose.analysis_summary')}</h3>
 
             {/* Empty State */}
             {!result && !loading && (
               <div className="flex-1 flex flex-col items-center justify-center text-center p-8 text-muted-foreground">
                 <Sparkles className="w-10 h-10 mb-3 text-black/30" />
-                <p className="font-luxury text-xs font-black tracking-wider text-black">Waiting for Parameters</p>
-                <p className="text-[11px] mt-1 max-w-sm font-semibold">Provide an image or text description to kick off the Groq AI diagnostics engine.</p>
+                <p className="font-luxury text-xs font-black tracking-wider text-black">{t('diagnose.waiting')}</p>
+                <p className="text-[11px] mt-1 max-w-sm font-semibold">{t('diagnose.waiting_desc')}</p>
               </div>
             )}
 

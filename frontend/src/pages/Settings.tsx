@@ -15,70 +15,15 @@ import {
 import SidebarLayout from '@/components/common/SidebarLayout'
 import { useAuthStore } from '@/store/authStore'
 import { Navigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
-interface LangDict {
-  title: string
-  sub: string
-  secProfile: string
-  secNotif: string
-  secLang: string
-  secSub: string
-  btnSave: string
-  nameLabel: string
-  phoneLabel: string
-  emailLabel: string
-  activeSub: string
-  upgradeSub: string
-}
 
-const LOCALES: Record<string, LangDict> = {
-  en: {
-    title: "System Settings",
-    sub: "Manage account configurations, payment subscriptions, and notification preferences.",
-    secProfile: "Profile Details",
-    secNotif: "Notification Rules",
-    secLang: "Language Selector",
-    secSub: "Active Subscriptions",
-    btnSave: "Save Modifications",
-    nameLabel: "Display Name",
-    phoneLabel: "Contact Phone",
-    emailLabel: "Email Address",
-    activeSub: "Active Plan",
-    upgradeSub: "Upgrade Subscription Plan"
-  },
-  hi: {
-    title: "सिस्टम सेटिंग्स",
-    sub: "खाता कॉन्फ़िगरेशन, भुगतान सदस्यता और अधिसूचना प्राथमिकताओं को प्रबंधित करें।",
-    secProfile: "प्रोफ़ाइल विवरण",
-    secNotif: "अधिसूचना नियम",
-    secLang: "भाषा चयनकर्ता",
-    secSub: "सक्रिय सदस्यताएँ",
-    btnSave: "संशोधन सहेजें",
-    nameLabel: "प्रदर्शित नाम",
-    phoneLabel: "संपर्क फ़ोन",
-    emailLabel: "ईमेल पता",
-    activeSub: "सक्रिय योजना",
-    upgradeSub: "सदस्यता योजना अपग्रेड करें"
-  },
-  es: {
-    title: "Ajustes del Sistema",
-    sub: "Administre configuraciones de cuenta, suscripciones de pago y preferencias de notificación.",
-    secProfile: "Detalles del Perfil",
-    secNotif: "Reglas de Notificación",
-    secLang: "Selector de Idioma",
-    secSub: "Suscripciones Activas",
-    btnSave: "Guardar Modificaciones",
-    nameLabel: "Nombre para Mostrar",
-    phoneLabel: "Teléfono de Contacto",
-    emailLabel: "Dirección de Correo",
-    activeSub: "Plan Activo",
-    upgradeSub: "Actualizar Plan de Suscripción"
-  }
-}
 
 export default function Settings() {
+  const { t, i18n } = useTranslation()
   const { user } = useAuthStore()
-  const [lang, setLang] = useState('en')
+  const lang = i18n.language || 'en'
+  const setLang = (l: string) => i18n.changeLanguage(l)
   
   // Profile state
   const [name, setName] = useState(user?.displayName || '')
@@ -94,8 +39,6 @@ export default function Settings() {
   const [currentPlan, setCurrentPlan] = useState('Basic Free')
   const [showPayModal, setShowPayModal] = useState(false)
   const [payLoading, setPayLoading] = useState(false)
-
-  const t = LOCALES[lang] || LOCALES.en
 
   const handleUpgradePlan = () => {
     setPayLoading(true)
@@ -113,9 +56,9 @@ export default function Settings() {
         {/* Page Header */}
         <div className="text-center py-6 border-b border-border/40 max-w-xl mx-auto flex flex-col gap-2">
           <span className="text-[10px] uppercase font-bold tracking-[0.25em] text-primary">Configuration</span>
-          <h1 className="font-luxury text-3xl font-black text-black">{t.title.toUpperCase()}</h1>
+          <h1 className="font-luxury text-3xl font-black text-black">{t('settings.system_config', 'SYSTEM CONFIGURATION')}</h1>
           <p className="text-xs text-muted-foreground font-semibold leading-relaxed">
-            {t.sub}
+            {t('settings.subtitle', 'Manage account configurations, payment subscriptions, and notification preferences.')}
           </p>
         </div>
 
@@ -126,13 +69,13 @@ export default function Settings() {
             
             {/* Profile Config */}
             <div className="bg-white border border-border/60 p-6 flex flex-col gap-5">
-              <h3 className="font-luxury text-[11px] font-black tracking-widest flex items-center gap-2 border-b border-border/40 pb-3">
-                <User className="w-4 h-4" /> {t.secProfile.toUpperCase()}
+              <h3 className="font-luxury text-[11px] font-black tracking-widest flex items-center gap-2 border-b border-border/40 pb-3 uppercase">
+                <User className="w-4 h-4" /> {t('settings.manage_prefs', 'PROFILE DETAILS')}
               </h3>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-semibold">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[9px] text-muted-foreground uppercase tracking-wider font-bold">{t.nameLabel}</label>
+                  <label className="text-[9px] text-muted-foreground uppercase tracking-wider font-bold">Display Name</label>
                   <input 
                     type="text" 
                     value={name} 
@@ -141,7 +84,7 @@ export default function Settings() {
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[9px] text-muted-foreground uppercase tracking-wider font-bold">{t.phoneLabel}</label>
+                  <label className="text-[9px] text-muted-foreground uppercase tracking-wider font-bold">Contact Phone</label>
                   <input 
                     type="text" 
                     value={phone} 
@@ -150,7 +93,7 @@ export default function Settings() {
                   />
                 </div>
                 <div className="flex flex-col gap-1.5 sm:col-span-2">
-                  <label className="text-[9px] text-muted-foreground uppercase tracking-wider font-bold">{t.emailLabel}</label>
+                  <label className="text-[9px] text-muted-foreground uppercase tracking-wider font-bold">Email Address</label>
                   <input 
                     type="email" 
                     value={email} 
@@ -161,14 +104,14 @@ export default function Settings() {
               </div>
 
               <button className="bg-black text-white font-bold py-3 px-6 hover:bg-gray-900 transition text-[10px] uppercase tracking-[0.2em] self-start">
-                {t.btnSave}
+                {t('settings.manage_prefs', 'SAVE MODIFICATIONS')}
               </button>
             </div>
 
             {/* Notification Rules */}
             <div className="bg-white border border-border/60 p-6 flex flex-col gap-5">
-              <h3 className="font-luxury text-[11px] font-black tracking-widest flex items-center gap-2 border-b border-border/40 pb-3">
-                <Bell className="w-4 h-4" /> {t.secNotif.toUpperCase()}
+              <h3 className="font-luxury text-[11px] font-black tracking-widest flex items-center gap-2 border-b border-border/40 pb-3 uppercase">
+                <Bell className="w-4 h-4" /> {t('settings.notifications', 'NOTIFICATION RULES')}
               </h3>
 
               <div className="flex flex-col gap-3.5 text-xs font-semibold">
@@ -220,8 +163,8 @@ export default function Settings() {
             
             {/* Language switch */}
             <div className="bg-white border border-border/60 p-6 flex flex-col gap-4">
-              <h3 className="font-luxury text-[11px] font-black tracking-widest flex items-center gap-2 border-b border-border/40 pb-3">
-                <Languages className="w-4 h-4" /> {t.secLang.toUpperCase()}
+              <h3 className="font-luxury text-[11px] font-black tracking-widest flex items-center gap-2 border-b border-border/40 pb-3 uppercase">
+                <Languages className="w-4 h-4" /> {t('settings.language', 'LANGUAGE SELECTOR')}
               </h3>
               <div className="flex flex-col gap-2">
                 <button
@@ -253,12 +196,12 @@ export default function Settings() {
 
             {/* Subscriptions */}
             <div className="bg-white border border-border/60 p-6 flex flex-col gap-5">
-              <h3 className="font-luxury text-[11px] font-black tracking-widest flex items-center gap-2 border-b border-border/40 pb-3">
-                <CreditCard className="w-4 h-4" /> {t.secSub.toUpperCase()}
+              <h3 className="font-luxury text-[11px] font-black tracking-widest flex items-center gap-2 border-b border-border/40 pb-3 uppercase">
+                <CreditCard className="w-4 h-4" /> {t('settings.subscription_plan', 'ACTIVE SUBSCRIPTIONS')}
               </h3>
               
               <div className="p-4 bg-[#FAF9F6] border border-border/60 text-xs font-semibold">
-                <p className="text-[9px] text-muted-foreground uppercase tracking-wider font-bold">{t.activeSub}</p>
+                <p className="text-[9px] text-muted-foreground uppercase tracking-wider font-bold">{t('dashboard.subscription', 'ACTIVE PLAN')}</p>
                 <p className="text-sm font-black mt-1">{currentPlan}</p>
               </div>
 
@@ -267,7 +210,7 @@ export default function Settings() {
                   onClick={() => setShowPayModal(true)}
                   className="w-full bg-black text-white font-bold py-3 hover:bg-gray-900 transition text-[10px] uppercase tracking-[0.2em] flex items-center justify-center gap-1"
                 >
-                  <Sparkles className="w-3 h-3" /> {t.upgradeSub}
+                  <Sparkles className="w-3 h-3" /> {t('settings.upgrade', 'UPGRADE PLAN')}
                 </button>
               )}
             </div>

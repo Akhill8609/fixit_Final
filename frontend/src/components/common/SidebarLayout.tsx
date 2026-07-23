@@ -11,8 +11,10 @@ import {
   ChevronDown,
   X,
   ShieldCheck,
-  Star
+  Star,
+  Globe
 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '@/store/authStore'
 import { useThemeStore } from '@/store/themeStore'
 
@@ -23,8 +25,10 @@ interface SidebarLayoutProps {
 export default function SidebarLayout({ children }: Readonly<SidebarLayoutProps>) {
   const { user, loginMock, logout } = useAuthStore()
   const { theme, toggleTheme } = useThemeStore()
+  const { t, i18n } = useTranslation()
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false)
   const [notificationsOpen, setNotificationsOpen] = useState(false)
+  const [languageDropdownOpen, setLanguageDropdownOpen] = useState(false)
   const [showLocationSelect, setShowLocationSelect] = useState(false)
   const [detectedLocation, setDetectedLocation] = useState('Detecting...')
   const [locationLoading, setLocationLoading] = useState(true)
@@ -82,12 +86,12 @@ export default function SidebarLayout({ children }: Readonly<SidebarLayoutProps>
     }
     
     return [
-      { label: 'Dashboard', path: '/dashboard' },
-      { label: 'AI Diagnosis', path: '/diagnose' },
-      { label: 'Book a Pro', path: '/booking' },
-      { label: 'Home Health & IoT', path: '/home-health' },
-      { label: 'My Properties', path: '/profile' },
-      { label: 'Settings', path: '/settings' }
+      { label: t('nav.dashboard'), path: '/dashboard' },
+      { label: t('nav.ai_diagnosis'), path: '/diagnose' },
+      { label: t('nav.book_pro'), path: '/booking' },
+      { label: t('nav.home_health'), path: '/home-health' },
+      { label: t('nav.properties'), path: '/profile' },
+      { label: t('nav.settings'), path: '/settings' }
     ]
   }
 
@@ -133,9 +137,57 @@ export default function SidebarLayout({ children }: Readonly<SidebarLayoutProps>
             </Link>
           </div>
 
-          {/* Right Actions: Theme Toggle, Notifications, Profile Dropdown */}
+          {/* Right Actions: Theme Toggle, Language, Notifications, Profile Dropdown */}
           <div className="flex items-center gap-3">
             
+            {/* Language Switcher */}
+            <div className="relative">
+              <button
+                onClick={() => setLanguageDropdownOpen(!languageDropdownOpen)}
+                className="p-1.5 rounded-full hover:bg-muted transition text-black"
+                title="Change language"
+              >
+                <Globe className="w-4 h-4" />
+              </button>
+
+              <AnimatePresence>
+                {languageDropdownOpen && (
+                  <>
+                    <div className="fixed inset-0 z-30" onClick={() => setLanguageDropdownOpen(false)} />
+                    <motion.div
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.2 }}
+                      className="absolute right-0 mt-2 w-40 bg-white border border-border shadow-2xl rounded-2xl py-2 z-40 text-foreground"
+                    >
+                      <div className="px-4 py-1.5 text-[9px] font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 my-1">
+                        {t('nav.language')}
+                      </div>
+                      {[
+                        { code: 'en', label: 'English' },
+                        { code: 'hi', label: 'हिंदी (Hindi)' },
+                        { code: 'mr', label: 'मराठी (Marathi)' },
+                        { code: 'ta', label: 'தமிழ் (Tamil)' },
+                        { code: 'te', label: 'తెలుగు (Telugu)' }
+                      ].map((lang) => (
+                        <button
+                          key={lang.code}
+                          onClick={() => {
+                            i18n.changeLanguage(lang.code)
+                            setLanguageDropdownOpen(false)
+                          }}
+                          className={`w-full text-left px-4 py-2 text-xs font-bold hover:bg-muted transition ${i18n.language === lang.code ? 'text-primary' : ''}`}
+                        >
+                          {lang.label}
+                        </button>
+                      ))}
+                    </motion.div>
+                  </>
+                )}
+              </AnimatePresence>
+            </div>
+
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}

@@ -12,14 +12,19 @@ import {
   ChevronRight, 
   User, 
   Menu, 
-  ShoppingBag 
+  ShoppingBag,
+  Globe
 } from "lucide-react"
+import { useTranslation } from "react-i18next"
+import { motion, AnimatePresence } from 'framer-motion'
 
 export default function Home() {
   const navigate = useNavigate()
   const [searchQuery, setSearchQuery] = useState('')
   const [detectedLocation, setDetectedLocation] = useState('Detecting...')
   const [locationLoading, setLocationLoading] = useState(true)
+  const [languageDropdownOpen, setLanguageDropdownOpen] = useState(false)
+  const { t, i18n } = useTranslation()
 
   useEffect(() => {
     if ('geolocation' in navigator) {
@@ -80,7 +85,7 @@ export default function Home() {
             <div className="flex items-center gap-1 text-[#111111]">
               <MapPin className="w-3.5 h-3.5" />
               {locationLoading ? (
-                <span className="animate-pulse">Detecting...</span>
+                <span className="animate-pulse">{t('home.detecting', 'Detecting...')}</span>
               ) : (
                 <span>{detectedLocation}</span>
               )}
@@ -96,6 +101,55 @@ export default function Home() {
 
           {/* Right: Actions */}
           <div className="flex items-center gap-4">
+            
+            {/* Language Switcher */}
+            <div className="relative">
+              <button
+                onClick={() => setLanguageDropdownOpen(!languageDropdownOpen)}
+                className="hover:text-primary transition"
+                title="Change language"
+              >
+                <Globe className="w-4.5 h-4.5 text-black" />
+              </button>
+
+              <AnimatePresence>
+                {languageDropdownOpen && (
+                  <>
+                    <div className="fixed inset-0 z-30" onClick={() => setLanguageDropdownOpen(false)} />
+                    <motion.div
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.2 }}
+                      className="absolute right-0 mt-2 w-40 bg-white border border-border shadow-2xl rounded-2xl py-2 z-40 text-foreground"
+                    >
+                      <div className="px-4 py-1.5 text-[9px] font-bold text-muted-foreground uppercase tracking-widest bg-muted/50 my-1">
+                        {t('nav.language')}
+                      </div>
+                      {[
+                        { code: 'en', label: 'English' },
+                        { code: 'hi', label: 'हिंदी (Hindi)' },
+                        { code: 'mr', label: 'मराठी (Marathi)' },
+                        { code: 'ta', label: 'தமிழ் (Tamil)' },
+                        { code: 'te', label: 'తెలుగు (Telugu)' }
+                      ].map((lang) => (
+                        <button
+                          key={lang.code}
+                          onClick={() => {
+                            i18n.changeLanguage(lang.code)
+                            setLanguageDropdownOpen(false)
+                          }}
+                          className={`w-full text-left px-4 py-2 text-xs font-bold hover:bg-muted transition ${i18n.language === lang.code ? 'text-primary' : ''}`}
+                        >
+                          {lang.label}
+                        </button>
+                      ))}
+                    </motion.div>
+                  </>
+                )}
+              </AnimatePresence>
+            </div>
+
             <Link to="/profile" className="hover:text-primary transition" title="Profile">
               <User className="w-4.5 h-4.5 text-black" />
             </Link>
@@ -108,10 +162,10 @@ export default function Home() {
         {/* Center Navigation Links */}
         <nav className="border-t border-border/30 bg-[#FAF9F6]">
           <div className="max-w-4xl mx-auto px-6 py-2.5 flex justify-center gap-8 md:gap-12 text-[10px] font-bold tracking-[0.2em] uppercase text-black">
-            <Link to="/diagnose" className="hover:text-primary transition">AI Diagnostics</Link>
-            <Link to="/booking" className="hover:text-primary transition">Book Services</Link>
-            <Link to="/home-health" className="hover:text-primary transition">Home Health</Link>
-            <Link to="/settings" className="hover:text-primary transition">Subscribe</Link>
+            <Link to="/diagnose" className="hover:text-primary transition">{t('nav.ai_diagnosis', 'AI Diagnostics')}</Link>
+            <Link to="/booking" className="hover:text-primary transition">{t('nav.book_pro', 'Book Services')}</Link>
+            <Link to="/home-health" className="hover:text-primary transition">{t('nav.home_health', 'Home Health')}</Link>
+            <Link to="/settings" className="hover:text-primary transition">{t('nav.settings', 'Subscribe')}</Link>
           </div>
         </nav>
       </header>
@@ -131,18 +185,18 @@ export default function Home() {
         <div className="absolute inset-0 bg-black/25 z-0" />
 
         <div className="relative z-10 text-center flex flex-col items-center gap-4 max-w-xl text-white">
-          <span className="text-[10px] font-extrabold tracking-[0.3em] uppercase">FIXIT CAMPAIGN 2026</span>
+          <span className="text-[10px] font-extrabold tracking-[0.3em] uppercase">{t('home.campaign')}</span>
           <h1 className="font-luxury text-4xl md:text-6xl font-black tracking-[0.2em] uppercase text-white leading-tight">
-            THE ART OF CARE
+            {t('home.art_of_care')}
           </h1>
           <p className="text-xs md:text-sm font-semibold opacity-90 max-w-sm tracking-wider">
-            Discover a curated standard of plumbing, electrical, and heating restoration suites.
+            {t('home.discover_desc')}
           </p>
           <Link 
             to="/booking" 
             className="border-2 border-white hover:bg-white hover:text-black transition text-white font-bold text-[10px] tracking-[0.2em] uppercase py-3.5 px-8 mt-2 rounded-none"
           >
-            DISCOVER THE SERVICES
+            {t('home.discover_btn')}
           </Link>
         </div>
       </section>
@@ -150,8 +204,8 @@ export default function Home() {
       {/* ── CURATED SERVICE COLLECTIONS (Gucci Editorial) ── */}
       <section className="py-24 px-6 max-w-5xl mx-auto flex flex-col gap-12">
         <div className="text-center max-w-xl mx-auto flex flex-col gap-3">
-          <span className="text-[10px] uppercase font-bold tracking-[0.25em] text-primary">Curated Collections</span>
-          <h2 className="font-luxury text-3xl font-black text-black">THE INDIVIDUAL SUITES</h2>
+          <span className="text-[10px] uppercase font-bold tracking-[0.25em] text-primary">{t('home.curated_collections')}</span>
+          <h2 className="font-luxury text-3xl font-black text-black">{t('home.individual_suites')}</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
@@ -165,10 +219,10 @@ export default function Home() {
               />
             </Link>
             <div className="flex flex-col items-center text-center gap-1.5 mt-2">
-              <h4 className="font-luxury text-sm font-black tracking-[0.2em] text-black">THE PLUMBING SUITE</h4>
-              <p className="text-[10px] text-muted-foreground font-semibold">Faucet, pipe and drainage solutions.</p>
+              <h4 className="font-luxury text-sm font-black tracking-[0.2em] text-black">{t('home.plumbing_suite')}</h4>
+              <p className="text-[10px] text-muted-foreground font-semibold">{t('home.plumbing_desc')}</p>
               <Link to="/booking?category=plumbing" className="text-primary text-[10px] font-bold tracking-widest uppercase border-b border-primary pb-0.5 mt-1 hover:opacity-85">
-                EXPLORE SUITE
+                {t('home.explore_suite')}
               </Link>
             </div>
           </div>
@@ -183,10 +237,10 @@ export default function Home() {
               />
             </Link>
             <div className="flex flex-col items-center text-center gap-1.5 mt-2">
-              <h4 className="font-luxury text-sm font-black tracking-[0.2em] text-black">THE ELECTRICAL COLLECTION</h4>
-              <p className="text-[10px] text-muted-foreground font-semibold">Wiring and safety engineering solutions.</p>
+              <h4 className="font-luxury text-sm font-black tracking-[0.2em] text-black">{t('home.electrical_collection')}</h4>
+              <p className="text-[10px] text-muted-foreground font-semibold">{t('home.electrical_desc')}</p>
               <Link to="/booking?category=electrical" className="text-primary text-[10px] font-bold tracking-widest uppercase border-b border-primary pb-0.5 mt-1 hover:opacity-85">
-                EXPLORE COLLECTION
+                {t('home.explore_collection')}
               </Link>
             </div>
           </div>
@@ -201,10 +255,10 @@ export default function Home() {
               />
             </Link>
             <div className="flex flex-col items-center text-center gap-1.5 mt-2">
-              <h4 className="font-luxury text-sm font-black tracking-[0.2em] text-black">THE CLIMATE LINE</h4>
-              <p className="text-[10px] text-muted-foreground font-semibold">AC restoration & airflow calibration.</p>
+              <h4 className="font-luxury text-sm font-black tracking-[0.2em] text-black">{t('home.climate_line')}</h4>
+              <p className="text-[10px] text-muted-foreground font-semibold">{t('home.climate_desc')}</p>
               <Link to="/booking?category=hvac" className="text-primary text-[10px] font-bold tracking-widest uppercase border-b border-primary pb-0.5 mt-1 hover:opacity-85">
-                EXPLORE LINE
+                {t('home.explore_line')}
               </Link>
             </div>
           </div>
@@ -219,10 +273,10 @@ export default function Home() {
               />
             </Link>
             <div className="flex flex-col items-center text-center gap-1.5 mt-2">
-              <h4 className="font-luxury text-sm font-black tracking-[0.2em] text-black">THE CARPENTRY CABINET</h4>
-              <p className="text-[10px] text-muted-foreground font-semibold">Bespoke wood assemblies & mounting.</p>
+              <h4 className="font-luxury text-sm font-black tracking-[0.2em] text-black">{t('home.carpentry_cabinet')}</h4>
+              <p className="text-[10px] text-muted-foreground font-semibold">{t('home.carpentry_desc')}</p>
               <Link to="/booking?category=handyman" className="text-primary text-[10px] font-bold tracking-widest uppercase border-b border-primary pb-0.5 mt-1 hover:opacity-85">
-                EXPLORE CABINET
+                {t('home.explore_cabinet')}
               </Link>
             </div>
           </div>
@@ -232,10 +286,10 @@ export default function Home() {
       {/* ── RUNWAY ARCHIVE: 3D REPAIR CAROUSEL ── */}
       <section className="py-24 px-6 max-w-5xl mx-auto flex flex-col gap-10 border-t border-border/40 overflow-hidden">
         <div className="text-center max-w-xl mx-auto flex flex-col gap-2">
-          <span className="text-[10px] uppercase font-bold tracking-[0.25em] text-primary">Runway Highlights</span>
-          <h3 className="font-luxury text-2xl font-black text-black">THE REPAIR ARCHIVE</h3>
+          <span className="text-[10px] uppercase font-bold tracking-[0.25em] text-primary">{t('home.runway_highlights')}</span>
+          <h3 className="font-luxury text-2xl font-black text-black">{t('home.repair_archive')}</h3>
           <p className="text-[10px] text-muted-foreground font-semibold">
-            Slide the 3D carousel to inspect completed projects in detail.
+            {t('home.carousel_desc')}
           </p>
         </div>
         <ThreeDPhotoCarousel />
@@ -246,28 +300,28 @@ export default function Home() {
         <div className="max-w-4xl mx-auto flex flex-col items-center text-center gap-8">
           <div className="flex flex-col items-center gap-2">
             <span className="border border-white/20 text-white font-extrabold text-[9px] tracking-[0.3em] uppercase px-4 py-1">
-              FIXIT CONCIERGE
+              {t('home.concierge')}
             </span>
             <h3 className="font-luxury text-3xl md:text-5xl font-black tracking-[0.2em] text-white mt-4">
-              THE CLUB MEMBERSHIP
+              {t('home.club_membership')}
             </h3>
           </div>
 
           <p className="text-xs text-gray-400 font-semibold max-w-xl leading-relaxed tracking-wider">
-            Experience complete household care. Subscribe to our concierge program for ₹299/month and receive pre-locked labor rates, top 1% rated technician matches, and zero emergency response dispatch fees.
+            {t('home.club_desc')}
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-[10px] uppercase font-bold tracking-[0.2em] text-gray-400 w-full mt-4 border-t border-white/10 pt-8">
-            <div>✓ ₹150 Order Discounts</div>
-            <div>✓ background check verified</div>
-            <div>✓ zero labor dispatch fees</div>
+            <div>{t('home.discount')}</div>
+            <div>{t('home.verified')}</div>
+            <div>{t('home.zero_fees')}</div>
           </div>
 
           <Link 
             to="/settings" 
             className="bg-white hover:bg-transparent hover:text-white border-2 border-white text-black font-bold text-[10px] tracking-[0.25em] uppercase py-4 px-10 transition rounded-none mt-4 shadow-xl shadow-black/40"
           >
-            JOIN CONCIERGE CLUB
+            {t('home.join_club')}
           </Link>
         </div>
       </section>
@@ -275,9 +329,9 @@ export default function Home() {
       {/* ── FOOTNOTE CITIES ── */}
       <section className="bg-[#FAF9F6] border-t border-border/40 py-16 px-6 text-center">
         <div className="max-w-4xl mx-auto flex flex-col gap-4">
-          <h4 className="text-[9px] uppercase font-bold tracking-[0.25em] text-black">Active Metropolitan Sectors</h4>
+          <h4 className="text-[9px] uppercase font-bold tracking-[0.25em] text-black">{t('home.active_sectors')}</h4>
           <p className="text-[10px] font-semibold text-muted-foreground leading-relaxed max-w-xl mx-auto tracking-wide">
-            Bangalore (Indiranagar, Koramangala, Whitefield) · Mumbai (Bandra, Andheri) · Delhi NCR · Hyderabad · Chennai · Pune
+            {t('home.cities')}
           </p>
         </div>
       </section>

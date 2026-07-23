@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import SidebarLayout from '@/components/common/SidebarLayout'
 import { useAuthStore } from '@/store/authStore'
+import { useTranslation } from 'react-i18next'
 
 const API_BASE = import.meta.env.VITE_API_URL || "http://127.0.0.1:5000"
 
@@ -29,6 +30,7 @@ interface BookingItem {
 }
 
 export default function Dashboard() {
+  const { t } = useTranslation()
   const { user } = useAuthStore()
   const [bookings, setBookings] = useState<BookingItem[]>([])
   const [loading, setLoading] = useState(true)
@@ -49,7 +51,7 @@ export default function Dashboard() {
         {/* Page Header */}
         <div className="text-center py-6 border-b border-border/40 max-w-xl mx-auto flex flex-col gap-2">
           <span className="text-[10px] uppercase font-bold tracking-[0.25em] text-primary">Client Portal</span>
-          <h1 className="font-luxury text-3xl font-black text-black">YOUR DASHBOARD</h1>
+          <h1 className="font-luxury text-3xl font-black text-black">{t('dashboard.metrics', 'YOUR DASHBOARD')}</h1>
           <p className="text-xs text-muted-foreground font-semibold leading-relaxed">
             Welcome back, {user.displayName}. Your properties are running smoothly.
           </p>
@@ -112,7 +114,7 @@ export default function Dashboard() {
 
           {/* Upcoming Services */}
           <div className="bg-white border border-border/60 p-6 rounded-none flex flex-col gap-4">
-            <h3 className="font-luxury text-[11px] font-black tracking-widest border-b border-border/40 pb-3">Upcoming Services</h3>
+            <h3 className="font-luxury text-[11px] font-black tracking-widest border-b border-border/40 pb-3">{t('dashboard.pending_tasks', 'Upcoming Services')}</h3>
             {loading ? (
               <div className="flex-1 flex items-center justify-center">
                 <div className="w-5 h-5 border-2 border-muted border-t-black rounded-full animate-spin"></div>
@@ -146,7 +148,7 @@ export default function Dashboard() {
         {/* Properties List */}
         <div className="flex flex-col gap-4 border-t border-border/40 pt-8">
           <div className="flex justify-between items-center">
-            <h3 className="font-luxury text-sm font-black tracking-widest">REGISTERED PROPERTIES</h3>
+            <h3 className="font-luxury text-sm font-black tracking-widest">{t('profile.properties', 'REGISTERED PROPERTIES')}</h3>
             <Link to="/profile" className="text-black text-[10px] font-bold uppercase tracking-wider hover:underline flex items-center gap-1">
               Add Property <Plus className="w-3 h-3" />
             </Link>

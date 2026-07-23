@@ -80,6 +80,7 @@ Return ONLY valid JSON matching this exact shape (no markdown fences, no prose):
 // POST /api/diagnose (aliased at /diagnose) — multipart form: image? + description
 const diagnoseHandler = asyncHandler(async (req, res) => {
   const userText = z.string().trim().default("").parse(req.body?.description ?? "");
+  const language = z.string().trim().default("en").parse(req.body?.language ?? "");
   const imageFile = (req as Request & { file?: Express.Multer.File }).file;
 
   if (!imageFile && !userText) {
@@ -114,7 +115,12 @@ const diagnoseHandler = asyncHandler(async (req, res) => {
 
   const userMessage = `Problem description:\n${problemText}\n\niFixit Guide Data:\n${ifixitContext}\n\nNow produce the full diagnosis JSON.`;
 
-  const raw = await runGroqDiagnosis(SYSTEM_PROMPT, userMessage);
+  let prompt = SYSTEM_PROMPT;
+  if (language && language !== 'en' && language !== 'English') {
+    prompt += `\n\nCRITICAL INSTRUCTION FOR TRANSLATION:\nTranslate all descriptive fields (issue, root_cause, safety_warning, steps, title, etc) into the following language: ${language}. Keep the exact JSON keys in English, only translate the values!`;
+  }
+
+  const raw = await runGroqDiagnosis(prompt, userMessage);
   let diagnosis: unknown;
   try {
     diagnosis = extractJson(raw);
@@ -135,6 +141,7 @@ const chatMessageSchema = z.object({
 const aiChatSchema = z.object({
   messages: z.array(chatMessageSchema).default([]),
   issue_context: z.string().trim().optional().default(""),
+  language: z.string().trim().optional().default("en"),
 });
 
 // POST /api/ai-chat — follow-up Q&A on an existing diagnosis.
@@ -142,9 +149,13 @@ fixit2DiagnosisRouter.post(
   "/ai-chat",
   asyncHandler(async (req, res) => {
     const body = aiChatSchema.parse(req.body);
-    const systemPrompt = body.issue_context
+    let systemPrompt = body.issue_context
       ? `You are FixIt's friendly, expert AI home repair consultant. Answer the user's follow-up questions accurately, concisely, and with practical advice on home maintenance, safety, tools, or cost estimations.\n\nContext regarding current issue: ${body.issue_context}`
       : "You are FixIt's friendly, expert AI home repair consultant. Answer the user's follow-up questions accurately, concisely, and with practical advice on home maintenance, safety, tools, or cost estimations.";
+    
+    if (body.language && body.language !== 'en' && body.language !== 'English') {
+      systemPrompt += `\n\nCRITICAL INSTRUCTION: You MUST reply entirely in the following language: ${body.language}.`;
+    }
 
     const reply = await runGroqChat(
       systemPrompt,

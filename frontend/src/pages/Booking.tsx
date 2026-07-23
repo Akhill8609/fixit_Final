@@ -24,6 +24,7 @@ import {
   User,
   Heart
 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import SidebarLayout from '@/components/common/SidebarLayout'
 import { MapContainer, TileLayer, Marker } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
@@ -71,6 +72,7 @@ interface BookingDetails {
 }
 
 export default function Booking() {
+  const { t } = useTranslation()
   const { user } = useAuthStore()
   const [searchParams] = useSearchParams()
   const queryCategory = searchParams.get('category') || 'plumbing'
@@ -316,22 +318,22 @@ export default function Booking() {
         {/* Luxury Page Header */}
         <div className="text-center py-6 border-b border-border/40 max-w-xl mx-auto flex flex-col gap-2">
           <span className="text-[10px] uppercase font-bold tracking-[0.25em] text-primary">Precision Booking</span>
-          <h1 className="font-luxury text-3xl font-black text-black">THE SERVICE DESK</h1>
+          <h1 className="font-luxury text-3xl font-black text-black">{t('booking.title')}</h1>
           <p className="text-xs text-muted-foreground font-semibold leading-relaxed">
-            Configure repair parameters, match certified domestic specialists, and inspect live dispatches.
+            {t('booking.subtitle')}
           </p>
         </div>
 
         {/* Step Indicator (Minimalist) */}
-        <div className="flex items-center justify-center gap-6 md:gap-12 py-2 border-b border-border/20 text-[10px] font-bold tracking-[0.15em] uppercase">
+        <div className="flex items-center justify-center gap-6 md:gap-12 py-2 border-b border-border/20 text-[10px] font-bold tracking-[0.15em] uppercase text-center">
           <span className={step === 1 ? "text-primary border-b-2 border-primary pb-2" : "text-muted-foreground"}>
-            01 / Configure Service
+            {t('booking.step1')}
           </span>
           <span className={step === 2 ? "text-primary border-b-2 border-primary pb-2" : "text-muted-foreground"}>
-            02 / Pro Selector
+            {t('booking.step2')}
           </span>
           <span className={step === 3 ? "text-primary border-b-2 border-primary pb-2" : "text-muted-foreground"}>
-            03 / Live Tracking
+            {t('booking.step3')}
           </span>
         </div>
 
@@ -344,22 +346,22 @@ export default function Booking() {
             {/* ── STEP 1: CONFIGURATION ── */}
             {step === 1 && (
               <div className="bg-white border border-border/60 p-6 rounded-none flex flex-col gap-6">
-                <h3 className="font-luxury text-xs font-black tracking-widest border-b border-border/40 pb-3">Define Service Parameters</h3>
+                <h3 className="font-luxury text-xs font-black tracking-widest border-b border-border/40 pb-3 uppercase">{t('booking.define_params')}</h3>
                 
                 <div className="flex flex-col gap-5">
                   {/* Auto-detected Service Location */}
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-[10px] font-bold text-[#111111] uppercase tracking-[0.15em]">Service Location</label>
-                    <div className="w-full border border-border/60 bg-muted/30 rounded-none p-3 text-xs font-semibold flex items-center gap-2 text-foreground">
-                      <MapPin className="w-3.5 h-3.5 text-primary shrink-0" />
-                      <span>{detectedLocation}</span>
-                      <span className="text-[9px] text-muted-foreground ml-auto uppercase tracking-wider">Auto-detected</span>
+                  <div className="flex flex-col gap-2">
+                    <label className="text-[9px] font-bold uppercase tracking-widest text-black">{t('booking.location')}</label>
+                    <div className="flex items-center gap-3 bg-muted p-4 border border-border/60 relative">
+                      <MapPin className="w-4 h-4 text-primary" />
+                      <span className="text-xs font-semibold text-muted-foreground">{detectedLocation}</span>
+                      <span className="absolute right-4 text-[8px] font-bold tracking-[0.2em] text-primary/60">{t('booking.auto_detected')}</span>
                     </div>
                   </div>
 
-                  {/* Service Category Squares */}
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-[10px] font-bold text-[#111111] uppercase tracking-[0.15em]">Select Category</label>
+                  {/* Category Selection */}
+                  <div className="flex flex-col gap-2">
+                    <label className="text-[9px] font-bold uppercase tracking-widest text-black">{t('booking.category')}</label>
                     <div className="grid grid-cols-2 gap-3">
                       <button
                         type="button"
@@ -368,49 +370,40 @@ export default function Booking() {
                           category === 'plumbing' ? 'border-black bg-muted/40 text-black' : 'border-border/60 bg-white text-muted-foreground hover:border-black/50'
                         }`}
                       >
-                        <span className="uppercase tracking-wider">Plumbing</span>
-                        <Wrench className="w-4 h-4" />
+                        <span className="font-bold text-[10px] tracking-widest">{t('booking.plumbing')}</span>
+                        <Wrench className="w-4 h-4 opacity-70" />
                       </button>
-                      <button
-                        type="button"
+                      <button 
+                        className={`p-4 border text-left flex justify-between items-center transition uppercase ${category === 'electrical' ? 'bg-muted border-black' : 'border-border/60 hover:bg-muted/50'}`}
                         onClick={() => setCategory('electrical')}
-                        className={`p-4 rounded-none border text-left flex items-center justify-between font-bold text-xs transition duration-200 ${
-                          category === 'electrical' ? 'border-black bg-muted/40 text-black' : 'border-border/60 bg-white text-muted-foreground hover:border-black/50'
-                        }`}
                       >
-                        <span className="uppercase tracking-wider">Electrical</span>
-                        <Flashlight className="w-4 h-4" />
+                        <span className="font-bold text-[10px] tracking-widest">{t('booking.electrical')}</span>
+                        <Flashlight className="w-4 h-4 opacity-70" />
                       </button>
-                      <button
-                        type="button"
+                      <button 
+                        className={`p-4 border text-left flex justify-between items-center transition uppercase ${category === 'hvac' ? 'bg-muted border-black' : 'border-border/60 hover:bg-muted/50'}`}
                         onClick={() => setCategory('hvac')}
-                        className={`p-4 rounded-none border text-left flex items-center justify-between font-bold text-xs transition duration-200 ${
-                          category === 'hvac' ? 'border-black bg-muted/40 text-black' : 'border-border/60 bg-white text-muted-foreground hover:border-black/50'
-                        }`}
                       >
-                        <span className="uppercase tracking-wider">AC & HVAC</span>
-                        <Wind className="w-4 h-4" />
+                        <span className="font-bold text-[10px] tracking-widest">{t('booking.hvac')}</span>
+                        <Wind className="w-4 h-4 opacity-70" />
                       </button>
-                      <button
-                        type="button"
+                      <button 
+                        className={`p-4 border text-left flex justify-between items-center transition uppercase ${category === 'handyman' ? 'bg-muted border-black' : 'border-border/60 hover:bg-muted/50'}`}
                         onClick={() => setCategory('handyman')}
-                        className={`p-4 rounded-none border text-left flex items-center justify-between font-bold text-xs transition duration-200 ${
-                          category === 'handyman' ? 'border-black bg-muted/40 text-black' : 'border-border/60 bg-white text-muted-foreground hover:border-black/50'
-                        }`}
                       >
-                        <span className="uppercase tracking-wider">Carpentry</span>
-                        <Hammer className="w-4 h-4" />
+                        <span className="font-bold text-[10px] tracking-widest">{t('booking.carpentry')}</span>
+                        <Hammer className="w-4 h-4 opacity-70" />
                       </button>
                     </div>
                   </div>
 
                   {/* Describe Issue */}
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-[10px] font-bold text-[#111111] uppercase tracking-[0.15em]">Issue details</label>
+                    <label className="text-[10px] font-bold text-[#111111] uppercase tracking-[0.15em]">{t('booking.issue_details')}</label>
                     <textarea
                       value={issue}
                       onChange={(e) => setIssue(e.target.value)}
-                      placeholder="Specify the issue details (e.g. pipe leaks, switch issues, fan replacement...)"
+                      placeholder={t('booking.issue_placeholder')}
                       className="w-full border border-border bg-white rounded-none p-3 text-xs resize-none h-24 focus:outline-none focus:border-black font-semibold"
                     />
                     {diagnosisImage && (

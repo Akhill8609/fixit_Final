@@ -3,8 +3,10 @@ import SidebarLayout from '@/components/common/SidebarLayout'
 import { User, Building, MapPin, Plus, Trash2, Home, Briefcase, Landmark, X } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
 import { Navigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
 export default function Profile() {
+  const { t } = useTranslation()
   const { user, addProperty, deleteProperty, loading, error } = useAuthStore()
   const [showAddForm, setShowAddForm] = useState(false)
   const [name, setName] = useState('')
@@ -35,10 +37,10 @@ export default function Profile() {
         
         {/* Page Header */}
         <div className="text-center py-6 border-b border-border/40 max-w-xl mx-auto flex flex-col gap-2">
-          <span className="text-[10px] uppercase font-bold tracking-[0.25em] text-primary">My Account</span>
-          <h1 className="font-luxury text-3xl font-black text-black">ACCOUNT & PROPERTIES</h1>
+          <span className="text-[10px] uppercase font-bold tracking-[0.25em] text-primary">{t('profile.my_account')}</span>
+          <h1 className="font-luxury text-3xl font-black text-black">{t('profile.title')}</h1>
           <p className="text-xs text-muted-foreground font-semibold leading-relaxed">
-            Manage properties, addresses, and profiles.
+            {t('profile.subtitle')}
           </p>
         </div>
 
@@ -57,7 +59,7 @@ export default function Profile() {
             </div>
           </div>
           <span className="text-[8px] uppercase font-bold tracking-[0.2em] bg-black text-white px-3 py-1.5 capitalize">
-            {user?.role || 'user'} Role
+            {user?.role || 'user'} {t('profile.user_role')}
           </span>
         </div>
 
@@ -65,14 +67,14 @@ export default function Profile() {
         <div className="flex flex-col gap-4 border-t border-border/40 pt-8">
           <div className="flex justify-between items-center">
             <h3 className="font-luxury text-sm font-black tracking-widest flex items-center gap-2">
-              <Building className="w-4 h-4" /> REGISTERED PROPERTIES
+              <Building className="w-4 h-4" /> {t('profile.properties')}
             </h3>
             {!showAddForm && (
               <button 
                 onClick={() => setShowAddForm(true)}
                 className="bg-black text-white hover:bg-gray-900 font-bold text-[10px] uppercase tracking-wider px-5 py-2.5 transition flex items-center gap-1"
               >
-                Add Property <Plus className="w-3 h-3" />
+                {t('profile.add_property')} <Plus className="w-3 h-3" />
               </button>
             )}
           </div>

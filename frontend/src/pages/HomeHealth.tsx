@@ -19,6 +19,7 @@ import {
 } from 'lucide-react'
 import SidebarLayout from '@/components/common/SidebarLayout'
 import { useAuthStore } from '@/store/authStore'
+import { useTranslation } from 'react-i18next'
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts'
 
 const API_BASE = import.meta.env.VITE_API_URL || "http://127.0.0.1:5000"
@@ -41,6 +42,7 @@ interface IotSensor {
 }
 
 export default function HomeHealth() {
+  const { t } = useTranslation()
   const { user } = useAuthStore()
   
   // Appliance Inventory
@@ -136,9 +138,9 @@ export default function HomeHealth() {
         {/* Page Header */}
         <div className="text-center py-6 border-b border-border/40 max-w-xl mx-auto flex flex-col gap-2">
           <span className="text-[10px] uppercase font-bold tracking-[0.25em] text-primary">Smart Living</span>
-          <h1 className="font-luxury text-3xl font-black text-black">HOME HEALTH & IOT</h1>
+          <h1 className="font-luxury text-3xl font-black text-black">{t('nav.home_health', 'HOME HEALTH & IOT')}</h1>
           <p className="text-xs text-muted-foreground font-semibold leading-relaxed">
-            Track appliance warranties, predict defects, and configure water leak detectors.
+            {t('home_health.subtitle')}
           </p>
         </div>
 
@@ -169,7 +171,7 @@ export default function HomeHealth() {
             
             {/* Health Score Card */}
             <div className="bg-white border border-border/60 p-6 flex flex-col items-center text-center gap-4">
-              <h3 className="font-luxury text-[11px] font-black tracking-widest self-start border-b border-border/40 pb-3 w-full">Home Safety Score</h3>
+              <h3 className="font-luxury text-[11px] font-black tracking-widest self-start border-b border-border/40 pb-3 w-full">{t('home_health.safety_score')}</h3>
               
               <div className="relative w-32 h-32 flex items-center justify-center mt-2">
                 <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
@@ -178,7 +180,7 @@ export default function HomeHealth() {
                 </svg>
                 <div className="absolute text-center">
                   <span className="text-3xl font-serif font-black">{avgHealth}</span>
-                  <span className="text-[8px] text-muted-foreground block font-bold uppercase tracking-wider mt-0.5">Safety Index</span>
+                  <span className="text-[8px] text-muted-foreground block font-bold uppercase tracking-wider mt-0.5">{t('home_health.safety_index')}</span>
                 </div>
               </div>
               <p className="text-[10px] text-muted-foreground font-semibold leading-relaxed px-2">
@@ -188,7 +190,7 @@ export default function HomeHealth() {
 
             {/* Smart Sensors Panel */}
             <div className="bg-white border border-border/60 p-6 flex flex-col gap-4">
-              <h3 className="font-luxury text-[11px] font-black tracking-widest border-b border-border/40 pb-3">Smart IoT Telemetry</h3>
+              <h3 className="font-luxury text-[11px] font-black tracking-widest border-b border-border/40 pb-3">{t('home_health.smart_iot')}</h3>
               
               <div className="flex flex-col gap-3">
                 {sensors.map((s, idx) => (
@@ -222,7 +224,7 @@ export default function HomeHealth() {
             {/* Live Chart Display */}
             {chartData.length > 0 && (
               <div className="bg-white border border-border/60 p-6 flex flex-col gap-4">
-                <h3 className="font-luxury text-[11px] font-black tracking-widest border-b border-border/40 pb-3">Live Telemetry Analytics</h3>
+                <h3 className="font-luxury text-[11px] font-black tracking-widest border-b border-border/40 pb-3">{t('home_health.telemetry')}</h3>
                 
                 <div className="h-44 w-full">
                   <ResponsiveContainer width="100%" height="100%">
@@ -241,13 +243,13 @@ export default function HomeHealth() {
             {/* Appliance inventory card */}
             <div className="bg-white border border-border/60 p-6 flex flex-col gap-4">
               <div className="flex justify-between items-center border-b border-border/40 pb-3">
-                <h3 className="font-luxury text-[11px] font-black tracking-widest">Appliance Inventory</h3>
+                <h3 className="font-luxury text-[11px] font-black tracking-widest">{t('home_health.inventory')}</h3>
                 <button
                   type="button"
                   onClick={() => setShowAddForm(!showAddForm)}
                   className="bg-black text-white font-bold px-5 py-2 rounded-none hover:bg-gray-900 transition text-[10px] uppercase tracking-wider flex items-center gap-1"
                 >
-                  <Plus className="w-3 h-3" /> Add
+                  <Plus className="w-3 h-3" /> {t('home_health.add')}
                 </button>
               </div>
 
