@@ -86,7 +86,7 @@ export default function VoiceRecorder({ onTranscript }: Readonly<VoiceRecorderPr
 
   return (
     <div 
-      className={`border border-border/60 p-4 rounded-none flex items-center gap-4 transition duration-300 ${isRecording ? 'bg-red-500/5 border-red-500/30' : 'bg-[#FAF9F6] hover:border-black'}`}
+      className={`border border-border/60 p-4 rounded-none flex items-center gap-4 transition duration-300 ${isRecording ? 'bg-red-500/5 border-red-500/30' : 'bg-muted hover:border-foreground'}`}
     >
       {/* Record Button */}
       <button
@@ -94,8 +94,8 @@ export default function VoiceRecorder({ onTranscript }: Readonly<VoiceRecorderPr
         onClick={toggleRecording}
         className={`w-12 h-12 rounded-none flex items-center justify-center transition shrink-0 border ${
           isRecording 
-            ? 'bg-red-500 border-red-500 text-white animate-pulse' 
-            : 'bg-black border-black text-white hover:bg-transparent hover:text-black'
+            ? 'bg-red-500 border-red-500 text-background animate-pulse' 
+            : 'bg-foreground border-foreground text-background hover:bg-transparent hover:text-foreground'
         }`}
         title={isRecording ? "Stop recording" : "Record voice"}
       >
@@ -121,7 +121,7 @@ export default function VoiceRecorder({ onTranscript }: Readonly<VoiceRecorderPr
           </div>
         ) : (
           <div className="flex flex-col gap-1.5 justify-center h-full">
-            <span className="text-xs font-bold uppercase tracking-wider text-black">
+            <span className="text-xs font-bold uppercase tracking-wider text-foreground">
               Smart Voice Diagnostics
             </span>
             <span className="text-[10px] text-muted-foreground font-semibold flex items-center gap-1.5">

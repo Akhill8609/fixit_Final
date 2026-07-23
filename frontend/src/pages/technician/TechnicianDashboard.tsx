@@ -65,7 +65,7 @@ export default function TechnicianDashboard() {
         {/* Page Header */}
         <div className="text-center py-6 border-b border-border/40 max-w-xl mx-auto flex flex-col gap-2">
           <span className="text-[10px] uppercase font-bold tracking-[0.25em] text-primary">Professional Portal</span>
-          <h1 className="font-luxury text-3xl font-black text-black">TECHNICIAN CONSOLE</h1>
+          <h1 className="font-luxury text-3xl font-black text-foreground">TECHNICIAN CONSOLE</h1>
           <p className="text-xs text-muted-foreground font-semibold leading-relaxed">
             Manage dispatch bookings, calendar scheduling, and track payout earnings.
           </p>
@@ -74,13 +74,13 @@ export default function TechnicianDashboard() {
         <div className="flex flex-col gap-6">
 
           {/* Earnings Chart */}
-          <div className="bg-white border border-border/60 p-6 flex flex-col gap-4">
+          <div className="bg-card border border-border/60 p-6 flex flex-col gap-4">
             <div className="flex justify-between items-center border-b border-border/40 pb-3">
               <div>
                 <p className="text-[9px] uppercase font-bold text-muted-foreground tracking-[0.2em]">Weekly Earnings</p>
                 <p className="text-2xl font-serif font-black mt-1">₹{totalEarnings.toLocaleString()}</p>
               </div>
-              <span className="text-[9px] bg-black text-white px-3 py-1.5 font-bold flex items-center gap-1 uppercase tracking-wider">
+              <span className="text-[9px] bg-foreground text-background px-3 py-1.5 font-bold flex items-center gap-1 uppercase tracking-wider">
                 <TrendingUp className="w-3 h-3" /> +15.4% vs Last Week
               </span>
             </div>
@@ -88,17 +88,17 @@ export default function TechnicianDashboard() {
             <div className="h-44 w-full mt-2">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={earningsData}>
-                  <XAxis dataKey="day" stroke="#9ca3af" fontSize={9} />
-                  <YAxis stroke="#9ca3af" fontSize={9} />
+                  <XAxis dataKey="day" stroke="var(--color-muted-foreground)" fontSize={9} />
+                  <YAxis stroke="var(--color-muted-foreground)" fontSize={9} />
                   <Tooltip />
-                  <Area type="monotone" dataKey="income" name="Income (₹)" stroke="#111111" fill="rgba(0,0,0,0.06)" strokeWidth={2} />
+                  <Area type="monotone" dataKey="income" name="Income (₹)" stroke="var(--color-primary)" fill="var(--color-primary)" fillOpacity={0.08} strokeWidth={2} />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
           </div>
 
           {/* Bookings dispatcher feed */}
-          <div className="bg-white border border-border/60 p-6 flex flex-col gap-4">
+          <div className="bg-card border border-border/60 p-6 flex flex-col gap-4">
             <div className="flex justify-between items-center border-b border-border/40 pb-3">
               <h3 className="font-luxury text-[11px] font-black tracking-widest">Assigned Dispatches</h3>
               <Link
@@ -111,16 +111,16 @@ export default function TechnicianDashboard() {
 
             {loading ? (
               <div className="flex justify-center p-6">
-                <div className="w-5 h-5 border-2 border-muted border-t-black rounded-full animate-spin"></div>
+                <div className="w-5 h-5 border-2 border-muted border-t-foreground rounded-full animate-spin"></div>
               </div>
             ) : activeJobs.length > 0 ? (
               <div className="flex flex-col gap-3">
                 {activeJobs.map((b) => (
-                  <div key={b.id} className="p-4 bg-[#FAF9F6] border border-border/60 flex flex-col sm:flex-row justify-between sm:items-center gap-4 hover:border-black/30 transition">
+                  <div key={b.id} className="p-4 bg-muted border border-border/60 flex flex-col sm:flex-row justify-between sm:items-center gap-4 hover:border-foreground/30 transition">
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
                         <h4 className="font-bold text-xs uppercase tracking-wider capitalize">{b.category} Repair #{b.id}</h4>
-                        <span className="text-[8px] bg-black text-white font-bold px-2 py-0.5 uppercase tracking-wider">
+                        <span className="text-[8px] bg-foreground text-background font-bold px-2 py-0.5 uppercase tracking-wider">
                           {b.status}
                         </span>
                       </div>
@@ -135,7 +135,7 @@ export default function TechnicianDashboard() {
                     <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
                       <button
                         onClick={() => handleUpdateStatus(b.id, 'completed')}
-                        className="bg-black text-white font-bold text-[10px] uppercase tracking-wider py-2.5 px-5 hover:bg-gray-900 transition"
+                        className="bg-foreground text-background font-bold text-[10px] uppercase tracking-wider py-2.5 px-5 hover:bg-foreground/90 transition"
                       >
                         Complete Fix
                       </button>

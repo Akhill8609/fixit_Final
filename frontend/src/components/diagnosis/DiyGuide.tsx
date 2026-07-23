@@ -77,7 +77,7 @@ export default function DiyGuide({
           <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest mb-3">Next Action Step:</p>
           <a
             href="/client/booking"
-            className="w-full text-center inline-block bg-black hover:bg-transparent hover:text-black border border-black text-white font-bold text-[10px] tracking-[0.2em] uppercase py-4 px-6 rounded-none transition duration-300"
+            className="w-full text-center inline-block bg-foreground hover:bg-transparent hover:text-foreground border border-foreground text-background font-bold text-[10px] tracking-[0.2em] uppercase py-4 px-6 rounded-none transition duration-300"
           >
             Dispatch Certified Technician
           </a>
@@ -95,15 +95,15 @@ export default function DiyGuide({
       
       {/* Time & Difficulty header */}
       <div className="grid grid-cols-2 gap-4">
-        <div className="bg-[#FAF9F6] border border-border/60 p-4 rounded-none flex items-center gap-3">
-          <Clock className="w-5 h-5 text-black" />
+        <div className="bg-muted border border-border/60 p-4 rounded-none flex items-center gap-3">
+          <Clock className="w-5 h-5 text-foreground" />
           <div>
             <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider">Estimated Time</p>
             <p className="text-xs font-bold">{diyData.time_required || '30 - 45 mins'}</p>
           </div>
         </div>
-        <div className="bg-[#FAF9F6] border border-border/60 p-4 rounded-none flex items-center gap-3">
-          <Hammer className="w-5 h-5 text-black" />
+        <div className="bg-muted border border-border/60 p-4 rounded-none flex items-center gap-3">
+          <Hammer className="w-5 h-5 text-foreground" />
           <div>
             <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider">Difficulty Level</p>
             <p className="text-xs font-bold capitalize">{diyData.difficulty || 'Medium'}</p>
@@ -112,7 +112,7 @@ export default function DiyGuide({
       </div>
 
       {/* Required tools indicator */}
-      <div className="bg-white border border-border/60 p-5 rounded-none flex flex-col gap-3">
+      <div className="bg-card border border-border/60 p-5 rounded-none flex flex-col gap-3">
         <h4 className="font-luxury text-[11px] font-black tracking-widest flex items-center gap-2 border-b border-border/40 pb-2.5">
           Required Tools Checklist
         </h4>
@@ -133,13 +133,13 @@ export default function DiyGuide({
           <h4 className="font-luxury text-[11px] font-black tracking-widest flex items-center gap-2">
             Interactive DIY Guide
           </h4>
-          <span className="text-[10px] font-bold text-black uppercase tracking-wider">{completionPercentage}% Completed</span>
+          <span className="text-[10px] font-bold text-foreground uppercase tracking-wider">{completionPercentage}% Completed</span>
         </div>
 
         {/* Progress Bar */}
         <div className="w-full h-1 bg-muted rounded-none overflow-hidden">
           <div 
-            className="h-full bg-black transition-all duration-300"
+            className="h-full bg-foreground transition-all duration-300"
             style={{ width: `${completionPercentage}%` }}
           />
         </div>
@@ -154,15 +154,15 @@ export default function DiyGuide({
                 className={`flex gap-3 items-start p-3 rounded-none border transition cursor-pointer ${
                   isDone 
                     ? 'bg-muted/40 border-border text-muted-foreground line-through' 
-                    : 'bg-white border-border hover:border-black/45 text-foreground'
+                    : 'bg-card border-border hover:border-foreground/45 text-foreground'
                 }`}
               >
-                <button type="button" className="mt-0.5 shrink-0 text-black">
+                <button type="button" className="mt-0.5 shrink-0 text-foreground">
                   {isDone ? <CheckSquare className="w-4 h-4" /> : <Square className="w-4 h-4" />}
                 </button>
                 <div className="text-xs leading-relaxed font-semibold">
                   <span className="text-muted-foreground mr-1.5 uppercase font-bold tracking-wider text-[10px]">Step {idx + 1}:</span>
-                  <span className="text-black">{step}</span>
+                  <span className="text-foreground">{step}</span>
                 </div>
               </div>
             )
@@ -174,7 +174,7 @@ export default function DiyGuide({
       <div className="border-t border-border/40 pt-4 flex gap-2">
         <button
           onClick={() => window.print()}
-          className="w-full border border-black hover:bg-black hover:text-white font-bold text-[10px] tracking-[0.2em] uppercase py-4 px-6 rounded-none transition duration-300 flex items-center justify-center gap-2"
+          className="w-full border border-foreground hover:bg-foreground hover:text-background font-bold text-[10px] tracking-[0.2em] uppercase py-4 px-6 rounded-none transition duration-300 flex items-center justify-center gap-2"
         >
           <Printer className="w-4 h-4" />
           Print PDF Diagnosis Report
