@@ -14,7 +14,6 @@ import {
 } from 'lucide-react'
 import SidebarLayout from '@/components/common/SidebarLayout'
 import { useAuthStore } from '@/store/authStore'
-import { Navigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 

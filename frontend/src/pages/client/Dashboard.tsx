@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Link, Navigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import axios from 'axios'
 import {
   Sparkles,
@@ -65,7 +65,7 @@ export default function Dashboard() {
             <p className="text-[10px] text-white/70 font-semibold mt-1">Upload a photo and let AI identify defects instantly.</p>
           </div>
           <Link
-            to="/diagnose"
+            to="/client/diagnose"
             className="border border-white hover:bg-white hover:text-black text-white font-bold text-[10px] tracking-[0.2em] uppercase py-3.5 px-8 rounded-none transition shrink-0 flex items-center gap-2"
           >
             <Sparkles className="w-4 h-4" /> Launch Scanner
@@ -136,7 +136,7 @@ export default function Dashboard() {
                     </span>
                   </div>
                 ))}
-                <Link to="/booking" className="text-black text-[10px] font-bold uppercase tracking-wider hover:underline mt-1 self-start flex items-center gap-0.5">
+                <Link to="/client/booking" className="text-black text-[10px] font-bold uppercase tracking-wider hover:underline mt-1 self-start flex items-center gap-0.5">
                   View Dispatches <ArrowRight className="w-3 h-3" />
                 </Link>
               </div>
@@ -149,14 +149,14 @@ export default function Dashboard() {
         <div className="flex flex-col gap-4 border-t border-border/40 pt-8">
           <div className="flex justify-between items-center">
             <h3 className="font-luxury text-sm font-black tracking-widest">{t('profile.properties', 'REGISTERED PROPERTIES')}</h3>
-            <Link to="/profile" className="text-black text-[10px] font-bold uppercase tracking-wider hover:underline flex items-center gap-1">
+            <Link to="/client/profile" className="text-black text-[10px] font-bold uppercase tracking-wider hover:underline flex items-center gap-1">
               Add Property <Plus className="w-3 h-3" />
             </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {user.properties.map((prop) => (
-              <div key={prop.id} className="bg-white border border-border/60 p-5 rounded-none flex items-center gap-4 hover:border-black transition">
+              <div key={prop.id} className="bg-white border border-border/60 p-5 rounded-none flex items-center gap-4 hover:border-black/30 transition">
                 <div className="w-10 h-10 bg-muted/60 text-black rounded-none flex items-center justify-center">
                   <Building className="w-5 h-5" />
                 </div>

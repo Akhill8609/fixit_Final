@@ -60,17 +60,17 @@ export default function Home() {
     e.preventDefault()
     const query = searchQuery.toLowerCase()
     if (query.includes('plumb') || query.includes('leak') || query.includes('pipe') || query.includes('tap')) {
-      navigate('/booking?category=plumbing')
+      navigate('/client/booking?category=plumbing')
     } else if (query.includes('elect') || query.includes('wire') || query.includes('switch') || query.includes('socket')) {
-      navigate('/booking?category=electrical')
+      navigate('/client/booking?category=electrical')
     } else if (query.includes('ac') || query.includes('air') || query.includes('hvac') || query.includes('cool')) {
-      navigate('/booking?category=hvac')
+      navigate('/client/booking?category=hvac')
     } else if (query.includes('carp') || query.includes('wood') || query.includes('mount') || query.includes('lock')) {
-      navigate('/booking?category=handyman')
+      navigate('/client/booking?category=handyman')
     } else if (query.includes('diagn') || query.includes('scan')) {
-      navigate('/diagnose')
+      navigate('/client/diagnose')
     } else {
-      navigate('/booking')
+      navigate('/client/booking')
     }
   }
 
@@ -150,10 +150,10 @@ export default function Home() {
               </AnimatePresence>
             </div>
 
-            <Link to="/profile" className="hover:text-primary transition" title="Profile">
+            <Link to="/client/profile" className="hover:text-primary transition" title="Profile">
               <User className="w-4.5 h-4.5 text-black" />
             </Link>
-            <Link to="/booking" className="hover:text-primary transition" title="Services Bag">
+            <Link to="/client/booking" className="hover:text-primary transition" title="Services Bag">
               <ShoppingBag className="w-4.5 h-4.5 text-black" />
             </Link>
           </div>
@@ -162,10 +162,10 @@ export default function Home() {
         {/* Center Navigation Links */}
         <nav className="border-t border-border/30 bg-[#FAF9F6]">
           <div className="max-w-4xl mx-auto px-6 py-2.5 flex justify-center gap-8 md:gap-12 text-[10px] font-bold tracking-[0.2em] uppercase text-black">
-            <Link to="/diagnose" className="hover:text-primary transition">{t('nav.ai_diagnosis', 'AI Diagnostics')}</Link>
-            <Link to="/booking" className="hover:text-primary transition">{t('nav.book_pro', 'Book Services')}</Link>
-            <Link to="/home-health" className="hover:text-primary transition">{t('nav.home_health', 'Home Health')}</Link>
-            <Link to="/settings" className="hover:text-primary transition">{t('nav.settings', 'Subscribe')}</Link>
+            <Link to="/client/diagnose" className="hover:text-primary transition">{t('nav.ai_diagnosis', 'AI Diagnostics')}</Link>
+            <Link to="/client/booking" className="hover:text-primary transition">{t('nav.book_pro', 'Book Services')}</Link>
+            <Link to="/client/home-health" className="hover:text-primary transition">{t('nav.home_health', 'Home Health')}</Link>
+            <Link to="/client/settings" className="hover:text-primary transition">{t('nav.settings', 'Subscribe')}</Link>
           </div>
         </nav>
       </header>
@@ -192,8 +192,8 @@ export default function Home() {
           <p className="text-xs md:text-sm font-semibold opacity-90 max-w-sm tracking-wider">
             {t('home.discover_desc')}
           </p>
-          <Link 
-            to="/booking" 
+          <Link
+            to="/client/booking"
             className="border-2 border-white hover:bg-white hover:text-black transition text-white font-bold text-[10px] tracking-[0.2em] uppercase py-3.5 px-8 mt-2 rounded-none"
           >
             {t('home.discover_btn')}
@@ -211,7 +211,7 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           {/* Collection 1: Plumbing */}
           <div className="flex flex-col gap-4">
-            <Link to="/booking?category=plumbing" className="overflow-hidden aspect-[4/5] bg-muted border border-border/40 relative group">
+            <Link to="/client/booking?category=plumbing" className="overflow-hidden aspect-[4/5] bg-muted border border-border/40 relative group">
               <img 
                 src="/Indian_plumber_repairing_toilet_…_202607212249.jpeg" 
                 alt="The Plumbing Suite" 
@@ -221,7 +221,7 @@ export default function Home() {
             <div className="flex flex-col items-center text-center gap-1.5 mt-2">
               <h4 className="font-luxury text-sm font-black tracking-[0.2em] text-black">{t('home.plumbing_suite')}</h4>
               <p className="text-[10px] text-muted-foreground font-semibold">{t('home.plumbing_desc')}</p>
-              <Link to="/booking?category=plumbing" className="text-primary text-[10px] font-bold tracking-widest uppercase border-b border-primary pb-0.5 mt-1 hover:opacity-85">
+              <Link to="/client/booking?category=plumbing" className="text-primary text-[10px] font-bold tracking-widest uppercase border-b border-primary pb-0.5 mt-1 hover:opacity-85">
                 {t('home.explore_suite')}
               </Link>
             </div>
@@ -229,7 +229,7 @@ export default function Home() {
 
           {/* Collection 2: Electrical */}
           <div className="flex flex-col gap-4">
-            <Link to="/booking?category=electrical" className="overflow-hidden aspect-[4/5] bg-muted border border-border/40 relative group">
+            <Link to="/client/booking?category=electrical" className="overflow-hidden aspect-[4/5] bg-muted border border-border/40 relative group">
               <img 
                 src="/Electrician_repairing_electrical…_2K_202607212254.jpeg" 
                 alt="The Electrical Collection" 
@@ -239,7 +239,7 @@ export default function Home() {
             <div className="flex flex-col items-center text-center gap-1.5 mt-2">
               <h4 className="font-luxury text-sm font-black tracking-[0.2em] text-black">{t('home.electrical_collection')}</h4>
               <p className="text-[10px] text-muted-foreground font-semibold">{t('home.electrical_desc')}</p>
-              <Link to="/booking?category=electrical" className="text-primary text-[10px] font-bold tracking-widest uppercase border-b border-primary pb-0.5 mt-1 hover:opacity-85">
+              <Link to="/client/booking?category=electrical" className="text-primary text-[10px] font-bold tracking-widest uppercase border-b border-primary pb-0.5 mt-1 hover:opacity-85">
                 {t('home.explore_collection')}
               </Link>
             </div>
@@ -247,7 +247,7 @@ export default function Home() {
 
           {/* Collection 3: Climate */}
           <div className="flex flex-col gap-4">
-            <Link to="/booking?category=hvac" className="overflow-hidden aspect-[4/5] bg-muted border border-border/40 relative group">
+            <Link to="/client/booking?category=hvac" className="overflow-hidden aspect-[4/5] bg-muted border border-border/40 relative group">
               <img 
                 src="/Technician_repairing_wall-mounte…_2K_202607221418.jpg" 
                 alt="Climate line" 
@@ -257,7 +257,7 @@ export default function Home() {
             <div className="flex flex-col items-center text-center gap-1.5 mt-2">
               <h4 className="font-luxury text-sm font-black tracking-[0.2em] text-black">{t('home.climate_line')}</h4>
               <p className="text-[10px] text-muted-foreground font-semibold">{t('home.climate_desc')}</p>
-              <Link to="/booking?category=hvac" className="text-primary text-[10px] font-bold tracking-widest uppercase border-b border-primary pb-0.5 mt-1 hover:opacity-85">
+              <Link to="/client/booking?category=hvac" className="text-primary text-[10px] font-bold tracking-widest uppercase border-b border-primary pb-0.5 mt-1 hover:opacity-85">
                 {t('home.explore_line')}
               </Link>
             </div>
@@ -265,7 +265,7 @@ export default function Home() {
 
           {/* Collection 4: Carpentry */}
           <div className="flex flex-col gap-4">
-            <Link to="/booking?category=handyman" className="overflow-hidden aspect-[4/5] bg-muted border border-border/40 relative group">
+            <Link to="/client/booking?category=handyman" className="overflow-hidden aspect-[4/5] bg-muted border border-border/40 relative group">
               <img 
                 src="/Carpenter_crafting_wooden_cabinet_2K_202607212258.jpeg" 
                 alt="The Carpentry Cabinet" 
@@ -275,7 +275,7 @@ export default function Home() {
             <div className="flex flex-col items-center text-center gap-1.5 mt-2">
               <h4 className="font-luxury text-sm font-black tracking-[0.2em] text-black">{t('home.carpentry_cabinet')}</h4>
               <p className="text-[10px] text-muted-foreground font-semibold">{t('home.carpentry_desc')}</p>
-              <Link to="/booking?category=handyman" className="text-primary text-[10px] font-bold tracking-widest uppercase border-b border-primary pb-0.5 mt-1 hover:opacity-85">
+              <Link to="/client/booking?category=handyman" className="text-primary text-[10px] font-bold tracking-widest uppercase border-b border-primary pb-0.5 mt-1 hover:opacity-85">
                 {t('home.explore_cabinet')}
               </Link>
             </div>
@@ -317,8 +317,8 @@ export default function Home() {
             <div>{t('home.zero_fees')}</div>
           </div>
 
-          <Link 
-            to="/settings" 
+          <Link
+            to="/client/settings"
             className="bg-white hover:bg-transparent hover:text-white border-2 border-white text-black font-bold text-[10px] tracking-[0.25em] uppercase py-4 px-10 transition rounded-none mt-4 shadow-xl shadow-black/40"
           >
             {t('home.join_club')}

@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import axios from 'axios'
-import { Navigate } from 'react-router-dom'
-import { 
+import {
   Heart, 
   Plus, 
   Trash2, 
@@ -122,8 +121,6 @@ export default function HomeHealth() {
       .catch(err => console.error(err))
   }
 
-  if (!user) return <Navigate to="/auth" replace />
-
   const leakSensor = sensors.find(s => s.device_type === 'leak_detector')
   const hasLeak = leakSensor && leakSensor.status === 'leak_detected'
 
@@ -154,8 +151,8 @@ export default function HomeHealth() {
                 Smart valve sensor detected abnormal moisture near the washing machine outlet. 
                 Please shut off the primary mains inlet immediately to minimize damage.
               </p>
-              <a 
-                href="/booking" 
+              <a
+                href="/client/booking"
                 className="mt-3 inline-block bg-white text-red-600 font-bold text-[10px] uppercase tracking-wider py-2.5 px-6 hover:bg-gray-100 transition"
               >
                 Dispatch Emergency Plumber
