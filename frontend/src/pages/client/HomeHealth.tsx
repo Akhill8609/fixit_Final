@@ -135,7 +135,7 @@ export default function HomeHealth() {
         {/* Page Header */}
         <div className="text-center py-6 border-b border-border/40 max-w-xl mx-auto flex flex-col gap-2">
           <span className="text-[10px] uppercase font-bold tracking-[0.25em] text-primary">Smart Living</span>
-          <h1 className="font-luxury text-3xl font-black text-black">{t('nav.home_health', 'HOME HEALTH & IOT')}</h1>
+          <h1 className="font-luxury text-3xl font-black text-foreground">{t('nav.home_health', 'HOME HEALTH & IOT')}</h1>
           <p className="text-xs text-muted-foreground font-semibold leading-relaxed">
             {t('home_health.subtitle')}
           </p>
@@ -143,7 +143,7 @@ export default function HomeHealth() {
 
         {/* Water Leak Alarm banner */}
         {hasLeak && (
-          <div className="bg-red-600 text-white p-6 flex items-start gap-4 border-2 border-red-300 animate-pulse">
+          <div className="bg-red-600 text-background p-6 flex items-start gap-4 border-2 border-red-300 animate-pulse">
             <AlertTriangle className="w-6 h-6 shrink-0 mt-0.5" />
             <div>
               <h4 className="font-bold text-[11px] uppercase tracking-[0.2em]">Emergency: Water Leak Detected</h4>
@@ -153,7 +153,7 @@ export default function HomeHealth() {
               </p>
               <a
                 href="/client/booking"
-                className="mt-3 inline-block bg-white text-red-600 font-bold text-[10px] uppercase tracking-wider py-2.5 px-6 hover:bg-gray-100 transition"
+                className="mt-3 inline-block bg-card text-red-600 font-bold text-[10px] uppercase tracking-wider py-2.5 px-6 hover:bg-muted transition"
               >
                 Dispatch Emergency Plumber
               </a>
@@ -167,13 +167,13 @@ export default function HomeHealth() {
           <div className="lg:col-span-4 flex flex-col gap-6">
             
             {/* Health Score Card */}
-            <div className="bg-white border border-border/60 p-6 flex flex-col items-center text-center gap-4">
+            <div className="bg-card border border-border/60 p-6 flex flex-col items-center text-center gap-4">
               <h3 className="font-luxury text-[11px] font-black tracking-widest self-start border-b border-border/40 pb-3 w-full">{t('home_health.safety_score')}</h3>
               
               <div className="relative w-32 h-32 flex items-center justify-center mt-2">
                 <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
                   <path className="text-muted" strokeWidth="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                  <path className="text-black" strokeDasharray={`${avgHealth}, 100`} strokeWidth="3" strokeLinecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path className="text-foreground" strokeDasharray={`${avgHealth}, 100`} strokeWidth="3" strokeLinecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                 </svg>
                 <div className="absolute text-center">
                   <span className="text-3xl font-serif font-black">{avgHealth}</span>
@@ -186,16 +186,16 @@ export default function HomeHealth() {
             </div>
 
             {/* Smart Sensors Panel */}
-            <div className="bg-white border border-border/60 p-6 flex flex-col gap-4">
+            <div className="bg-card border border-border/60 p-6 flex flex-col gap-4">
               <h3 className="font-luxury text-[11px] font-black tracking-widest border-b border-border/40 pb-3">{t('home_health.smart_iot')}</h3>
               
               <div className="flex flex-col gap-3">
                 {sensors.map((s, idx) => (
-                  <div key={idx} className="p-3 bg-[#FAF9F6] border border-border/60 flex items-center justify-between">
+                  <div key={idx} className="p-3 bg-muted border border-border/60 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      {s.device_type === 'water_flow' && <Droplet className="w-4 h-4 text-black" />}
-                      {s.device_type === 'energy_monitor' && <Zap className="w-4 h-4 text-black" />}
-                      {s.device_type === 'leak_detector' && <Smartphone className="w-4 h-4 text-black" />}
+                      {s.device_type === 'water_flow' && <Droplet className="w-4 h-4 text-foreground" />}
+                      {s.device_type === 'energy_monitor' && <Zap className="w-4 h-4 text-foreground" />}
+                      {s.device_type === 'leak_detector' && <Smartphone className="w-4 h-4 text-foreground" />}
                       <span className="text-xs font-bold capitalize">{s.device_type.replace('_', ' ')}</span>
                     </div>
                     <div className="text-right">
@@ -220,17 +220,17 @@ export default function HomeHealth() {
             
             {/* Live Chart Display */}
             {chartData.length > 0 && (
-              <div className="bg-white border border-border/60 p-6 flex flex-col gap-4">
+              <div className="bg-card border border-border/60 p-6 flex flex-col gap-4">
                 <h3 className="font-luxury text-[11px] font-black tracking-widest border-b border-border/40 pb-3">{t('home_health.telemetry')}</h3>
                 
                 <div className="h-44 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={chartData}>
-                      <XAxis dataKey="time" stroke="#9ca3af" fontSize={9} />
-                      <YAxis stroke="#9ca3af" fontSize={9} />
+                      <XAxis dataKey="time" stroke="var(--color-muted-foreground)" fontSize={9} />
+                      <YAxis stroke="var(--color-muted-foreground)" fontSize={9} />
                       <Tooltip />
-                      <Line type="monotone" dataKey="power" name="Power (kW)" stroke="#111111" strokeWidth={2} dot={false} />
-                      <Line type="monotone" dataKey="water" name="Water (L/min)" stroke="#888888" strokeWidth={2} dot={false} />
+                      <Line type="monotone" dataKey="power" name="Power (kW)" stroke="var(--color-primary)" strokeWidth={2} dot={false} />
+                      <Line type="monotone" dataKey="water" name="Water (L/min)" stroke="var(--color-accent)" strokeWidth={2} dot={false} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
@@ -238,13 +238,13 @@ export default function HomeHealth() {
             )}
 
             {/* Appliance inventory card */}
-            <div className="bg-white border border-border/60 p-6 flex flex-col gap-4">
+            <div className="bg-card border border-border/60 p-6 flex flex-col gap-4">
               <div className="flex justify-between items-center border-b border-border/40 pb-3">
                 <h3 className="font-luxury text-[11px] font-black tracking-widest">{t('home_health.inventory')}</h3>
                 <button
                   type="button"
                   onClick={() => setShowAddForm(!showAddForm)}
-                  className="bg-black text-white font-bold px-5 py-2 rounded-none hover:bg-gray-900 transition text-[10px] uppercase tracking-wider flex items-center gap-1"
+                  className="bg-foreground text-background font-bold px-5 py-2 rounded-none hover:bg-foreground/90 transition text-[10px] uppercase tracking-wider flex items-center gap-1"
                 >
                   <Plus className="w-3 h-3" /> {t('home_health.add')}
                 </button>
@@ -252,7 +252,7 @@ export default function HomeHealth() {
 
               {/* Add Appliance form */}
               {showAddForm && (
-                <form onSubmit={handleAddAppliance} className="p-5 bg-[#FAF9F6] border border-border/60 flex flex-col gap-4">
+                <form onSubmit={handleAddAppliance} className="p-5 bg-muted border border-border/60 flex flex-col gap-4">
                   <h4 className="font-bold text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Register Appliance</h4>
                   
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-semibold">
@@ -263,7 +263,7 @@ export default function HomeHealth() {
                         placeholder="e.g. Samsung Inverter Fridge" 
                         value={name} 
                         onChange={(e) => setName(e.target.value)}
-                        className="border border-border/60 bg-white p-2.5 focus:outline-none focus:border-black text-xs"
+                        className="border border-border/60 bg-card p-2.5 focus:outline-none focus:border-foreground text-xs"
                         required
                       />
                     </div>
@@ -272,7 +272,7 @@ export default function HomeHealth() {
                       <select 
                         value={category} 
                         onChange={(e) => setCategory(e.target.value)}
-                        className="border border-border/60 bg-white p-2.5 focus:outline-none focus:border-black font-bold text-xs"
+                        className="border border-border/60 bg-card p-2.5 focus:outline-none focus:border-foreground font-bold text-xs"
                       >
                         <option value="Kitchen">Kitchen</option>
                         <option value="HVAC">AC / HVAC</option>
@@ -289,7 +289,7 @@ export default function HomeHealth() {
                         type="date" 
                         value={purchaseDate} 
                         onChange={(e) => setPurchaseDate(e.target.value)}
-                        className="border border-border/60 bg-white p-2.5 focus:outline-none focus:border-black text-xs"
+                        className="border border-border/60 bg-card p-2.5 focus:outline-none focus:border-foreground text-xs"
                       />
                     </div>
                     <div className="flex flex-col gap-1">
@@ -298,14 +298,14 @@ export default function HomeHealth() {
                         type="date" 
                         value={warrantyExpiry} 
                         onChange={(e) => setWarrantyExpiry(e.target.value)}
-                        className="border border-border/60 bg-white p-2.5 focus:outline-none focus:border-black font-bold text-xs"
+                        className="border border-border/60 bg-card p-2.5 focus:outline-none focus:border-foreground font-bold text-xs"
                       />
                     </div>
                   </div>
 
                   <button
                     type="submit"
-                    className="bg-black text-white font-bold py-3 px-6 hover:bg-gray-900 transition text-[10px] uppercase tracking-[0.2em] self-end mt-2"
+                    className="bg-foreground text-background font-bold py-3 px-6 hover:bg-foreground/90 transition text-[10px] uppercase tracking-[0.2em] self-end mt-2"
                   >
                     Confirm Registration
                   </button>
@@ -316,7 +316,7 @@ export default function HomeHealth() {
               {appliances.length > 0 ? (
                 <div className="flex flex-col gap-3">
                   {appliances.map((a) => (
-                    <div key={a.id} className="p-4 bg-[#FAF9F6] border border-border/60 flex justify-between items-center gap-4 hover:border-black/30 transition">
+                    <div key={a.id} className="p-4 bg-muted border border-border/60 flex justify-between items-center gap-4 hover:border-foreground/30 transition">
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2 flex-wrap">
                           <h4 className="font-bold text-xs uppercase tracking-wider">{a.name}</h4>

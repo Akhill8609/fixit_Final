@@ -33,12 +33,12 @@ import L from 'leaflet'
 // Create custom icons for Leaflet
 const driverIcon = L.divIcon({
   className: 'custom-driver-icon',
-  html: `<div class="flex flex-col items-center gap-1 z-10 w-24 -ml-8"><div class="w-8 h-8 bg-black rounded-full border border-white flex items-center justify-center shadow-2xl text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4.5 h-4.5 animate-spin" style="animation-duration: 4s;"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div><span class="bg-black text-white text-[8px] font-bold px-1.5 py-0.5 rounded-none uppercase tracking-wider shadow">Ramesh (Pro)</span></div>`
+  html: `<div class="flex flex-col items-center gap-1 z-10 w-24 -ml-8"><div class="w-8 h-8 bg-foreground rounded-full border border-background flex items-center justify-center shadow-2xl text-background"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4.5 h-4.5 animate-spin" style="animation-duration: 4s;"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div><span class="bg-foreground text-background text-[8px] font-bold px-1.5 py-0.5 rounded-none uppercase tracking-wider shadow">Ramesh (Pro)</span></div>`
 });
 
 const propertyIcon = L.divIcon({
   className: 'custom-property-icon',
-  html: `<div class="flex flex-col items-center gap-1 z-10 w-24 -ml-8 mt-4"><div class="w-3 h-3 bg-red-600 rounded-full animate-ping absolute"></div><div class="w-3.5 h-3.5 bg-red-600 rounded-full border-2 border-white flex items-center justify-center shadow-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-2 h-2 text-white"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><span class="bg-black text-white text-[8px] font-bold px-1.5 py-0.5 rounded-none uppercase tracking-wider shadow">Property</span></div>`
+  html: `<div class="flex flex-col items-center gap-1 z-10 w-24 -ml-8 mt-4"><div class="w-3 h-3 bg-red-600 rounded-full animate-ping absolute"></div><div class="w-3.5 h-3.5 bg-red-600 rounded-full border-2 border-background flex items-center justify-center shadow-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-2 h-2 text-background"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><span class="bg-foreground text-background text-[8px] font-bold px-1.5 py-0.5 rounded-none uppercase tracking-wider shadow">Property</span></div>`
 });
 import { useAuthStore } from '@/store/authStore'
 import { Button } from '@/components/ui/button'
@@ -318,7 +318,7 @@ export default function Booking() {
         {/* Luxury Page Header */}
         <div className="text-center py-6 border-b border-border/40 max-w-xl mx-auto flex flex-col gap-2">
           <span className="text-[10px] uppercase font-bold tracking-[0.25em] text-primary">Precision Booking</span>
-          <h1 className="font-luxury text-3xl font-black text-black">{t('booking.title')}</h1>
+          <h1 className="font-luxury text-3xl font-black text-foreground">{t('booking.title')}</h1>
           <p className="text-xs text-muted-foreground font-semibold leading-relaxed">
             {t('booking.subtitle')}
           </p>
@@ -345,13 +345,13 @@ export default function Booking() {
             
             {/* ── STEP 1: CONFIGURATION ── */}
             {step === 1 && (
-              <div className="bg-white border border-border/60 p-6 rounded-none flex flex-col gap-6">
+              <div className="bg-card border border-border/60 p-6 rounded-none flex flex-col gap-6">
                 <h3 className="font-luxury text-xs font-black tracking-widest border-b border-border/40 pb-3 uppercase">{t('booking.define_params')}</h3>
                 
                 <div className="flex flex-col gap-5">
                   {/* Auto-detected Service Location */}
                   <div className="flex flex-col gap-2">
-                    <label className="text-[9px] font-bold uppercase tracking-widest text-black">{t('booking.location')}</label>
+                    <label className="text-[9px] font-bold uppercase tracking-widest text-foreground">{t('booking.location')}</label>
                     <div className="flex items-center gap-3 bg-muted p-4 border border-border/60 relative">
                       <MapPin className="w-4 h-4 text-primary" />
                       <span className="text-xs font-semibold text-muted-foreground">{detectedLocation}</span>
@@ -361,34 +361,34 @@ export default function Booking() {
 
                   {/* Category Selection */}
                   <div className="flex flex-col gap-2">
-                    <label className="text-[9px] font-bold uppercase tracking-widest text-black">{t('booking.category')}</label>
+                    <label className="text-[9px] font-bold uppercase tracking-widest text-foreground">{t('booking.category')}</label>
                     <div className="grid grid-cols-2 gap-3">
                       <button
                         type="button"
                         onClick={() => setCategory('plumbing')}
                         className={`p-4 rounded-none border text-left flex items-center justify-between font-bold text-xs transition duration-200 ${
-                          category === 'plumbing' ? 'border-black bg-muted/40 text-black' : 'border-border/60 bg-white text-muted-foreground hover:border-black/50'
+                          category === 'plumbing' ? 'border-foreground bg-muted/40 text-foreground' : 'border-border/60 bg-card text-muted-foreground hover:border-foreground/50'
                         }`}
                       >
                         <span className="font-bold text-[10px] tracking-widest">{t('booking.plumbing')}</span>
                         <Wrench className="w-4 h-4 opacity-70" />
                       </button>
                       <button 
-                        className={`p-4 border text-left flex justify-between items-center transition uppercase ${category === 'electrical' ? 'bg-muted border-black' : 'border-border/60 hover:bg-muted/50'}`}
+                        className={`p-4 border text-left flex justify-between items-center transition uppercase ${category === 'electrical' ? 'bg-muted border-foreground' : 'border-border/60 hover:bg-muted/50'}`}
                         onClick={() => setCategory('electrical')}
                       >
                         <span className="font-bold text-[10px] tracking-widest">{t('booking.electrical')}</span>
                         <Flashlight className="w-4 h-4 opacity-70" />
                       </button>
                       <button 
-                        className={`p-4 border text-left flex justify-between items-center transition uppercase ${category === 'hvac' ? 'bg-muted border-black' : 'border-border/60 hover:bg-muted/50'}`}
+                        className={`p-4 border text-left flex justify-between items-center transition uppercase ${category === 'hvac' ? 'bg-muted border-foreground' : 'border-border/60 hover:bg-muted/50'}`}
                         onClick={() => setCategory('hvac')}
                       >
                         <span className="font-bold text-[10px] tracking-widest">{t('booking.hvac')}</span>
                         <Wind className="w-4 h-4 opacity-70" />
                       </button>
                       <button 
-                        className={`p-4 border text-left flex justify-between items-center transition uppercase ${category === 'handyman' ? 'bg-muted border-black' : 'border-border/60 hover:bg-muted/50'}`}
+                        className={`p-4 border text-left flex justify-between items-center transition uppercase ${category === 'handyman' ? 'bg-muted border-foreground' : 'border-border/60 hover:bg-muted/50'}`}
                         onClick={() => setCategory('handyman')}
                       >
                         <span className="font-bold text-[10px] tracking-widest">{t('booking.carpentry')}</span>
@@ -399,15 +399,15 @@ export default function Booking() {
 
                   {/* Describe Issue */}
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-[10px] font-bold text-[#111111] uppercase tracking-[0.15em]">{t('booking.issue_details')}</label>
+                    <label className="text-[10px] font-bold text-foreground uppercase tracking-[0.15em]">{t('booking.issue_details')}</label>
                     <textarea
                       value={issue}
                       onChange={(e) => setIssue(e.target.value)}
                       placeholder={t('booking.issue_placeholder')}
-                      className="w-full border border-border bg-white rounded-none p-3 text-xs resize-none h-24 focus:outline-none focus:border-black font-semibold"
+                      className="w-full border border-border bg-card rounded-none p-3 text-xs resize-none h-24 focus:outline-none focus:border-foreground font-semibold"
                     />
                     {diagnosisImage && (
-                      <div className="mt-1 flex gap-3 p-3 bg-[#FAF9F6] border border-border/60 items-center">
+                      <div className="mt-1 flex gap-3 p-3 bg-muted border border-border/60 items-center">
                         <img src={diagnosisImage} alt="Diagnosis" className="w-12 h-12 object-cover border border-border/60" />
                         <div className="flex flex-col">
                           <span className="text-[9px] uppercase font-bold tracking-widest text-primary">AI Diagnosis Context Linked</span>
@@ -419,13 +419,13 @@ export default function Booking() {
 
                   {/* Schedule */}
                   <div className="flex flex-col gap-2">
-                    <label className="text-[10px] font-bold text-[#111111] uppercase tracking-[0.15em]">Schedule Coordinates</label>
+                    <label className="text-[10px] font-bold text-foreground uppercase tracking-[0.15em]">Schedule Coordinates</label>
                     <div className="flex gap-2">
                       <button
                         type="button"
                         onClick={() => setScheduleType('instant')}
                         className={`flex-1 p-3 rounded-none border font-bold text-[10px] tracking-wider uppercase transition ${
-                          scheduleType === 'instant' ? 'bg-black text-white border-black' : 'bg-white border-border hover:bg-muted'
+                          scheduleType === 'instant' ? 'bg-foreground text-background border-foreground' : 'bg-card border-border hover:bg-muted'
                         }`}
                       >
                         Instant Match
@@ -434,7 +434,7 @@ export default function Booking() {
                         type="button"
                         onClick={() => setScheduleType('scheduled')}
                         className={`flex-1 p-3 rounded-none border font-bold text-[10px] tracking-wider uppercase transition ${
-                          scheduleType === 'scheduled' ? 'bg-black text-white border-black' : 'bg-white border-border hover:bg-muted'
+                          scheduleType === 'scheduled' ? 'bg-foreground text-background border-foreground' : 'bg-card border-border hover:bg-muted'
                         }`}
                       >
                         Schedule Later
@@ -446,7 +446,7 @@ export default function Booking() {
                         type="datetime-local"
                         value={scheduledTime}
                         onChange={(e) => setScheduledTime(e.target.value)}
-                        className="border border-border bg-white rounded-none p-3 text-xs font-bold focus:outline-none focus:border-black mt-2"
+                        className="border border-border bg-card rounded-none p-3 text-xs font-bold focus:outline-none focus:border-foreground mt-2"
                       />
                     )}
                   </div>
@@ -460,7 +460,7 @@ export default function Booking() {
                   <button
                     onClick={handleFindPros}
                     disabled={loading}
-                    className="w-full bg-black text-white hover:bg-transparent hover:text-black border border-black font-bold text-[10px] tracking-[0.2em] uppercase py-4 px-6 rounded-none transition duration-300 disabled:opacity-40 flex items-center justify-center gap-2 mt-2"
+                    className="w-full bg-foreground text-background hover:bg-transparent hover:text-foreground border border-foreground font-bold text-[10px] tracking-[0.2em] uppercase py-4 px-6 rounded-none transition duration-300 disabled:opacity-40 flex items-center justify-center gap-2 mt-2"
                   >
                     {loading ? "Matching..." : "FIND TECHNICAL MATCHES"} <ArrowRight className="w-4 h-4" />
                   </button>
@@ -471,7 +471,7 @@ export default function Booking() {
 
             {/* ── STEP 2: PRO SELECTOR ── */}
             {step === 2 && selectedTech && (
-              <div className="bg-white border border-border/60 p-6 rounded-none flex flex-col gap-6">
+              <div className="bg-card border border-border/60 p-6 rounded-none flex flex-col gap-6">
                 <h3 className="font-luxury text-xs font-black tracking-widest border-b border-border/40 pb-3">Matched Professional</h3>
 
                 <div className="flex gap-4 items-start pb-5 border-b border-border">
@@ -480,7 +480,7 @@ export default function Booking() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h4 className="font-luxury text-sm font-black tracking-wider text-black">{selectedTech.name}</h4>
+                      <h4 className="font-luxury text-sm font-black tracking-wider text-foreground">{selectedTech.name}</h4>
                       {selectedTech.is_verified && (
                         <span className="text-[8px] bg-green-500/10 text-green-600 border border-green-500/25 px-2 py-0.5 rounded-none font-bold uppercase tracking-wider flex items-center gap-1">
                           <ShieldCheck className="w-3 h-3" /> Skill Verified
@@ -501,8 +501,8 @@ export default function Booking() {
                 </div>
 
                 <div className="flex flex-col gap-3">
-                  <h4 className="text-[10px] uppercase font-bold tracking-[0.15em] text-[#111111]">Background & Certifications</h4>
-                  <div className="p-4 bg-muted/40 border border-border/60 rounded-none text-xs font-semibold text-[#333333] leading-relaxed">
+                  <h4 className="text-[10px] uppercase font-bold tracking-[0.15em] text-foreground">Background & Certifications</h4>
+                  <div className="p-4 bg-muted/40 border border-border/60 rounded-none text-xs font-semibold text-muted-foreground leading-relaxed">
                     <p>✓ Verified: {selectedTech.certifications || 'Certified Domestic Tradesperson'}</p>
                     <p className="mt-1">✓ Radius Status: Currently active within address coordinate parameters.</p>
                   </div>
@@ -512,7 +512,7 @@ export default function Booking() {
                 <div className="border-t border-border/40 pt-4 flex flex-col gap-4">
                   <h4 className="font-luxury text-xs font-black tracking-widest border-b border-border/40 pb-2">Order Checkout</h4>
                   
-                  <div className="flex flex-col gap-2 text-xs font-semibold text-[#444444]">
+                  <div className="flex flex-col gap-2 text-xs font-semibold text-muted-foreground">
                     <div className="flex justify-between">
                       <span>Estimated Labor (1.5 Hrs)</span>
                       <span className="text-foreground font-bold">₹{laborEstimate}</span>
@@ -540,11 +540,11 @@ export default function Booking() {
                       placeholder="ENTER PROMO CODE (e.g. SAVE10)"
                       value={couponCode}
                       onChange={(e) => setCouponCode(e.target.value)}
-                      className="border border-border/60 rounded-none p-3 text-[10px] font-bold uppercase tracking-wider bg-white focus:outline-none flex-1 focus:border-black"
+                      className="border border-border/60 rounded-none p-3 text-[10px] font-bold uppercase tracking-wider bg-card focus:outline-none flex-1 focus:border-foreground"
                     />
                     <button
                       onClick={handleApplyCoupon}
-                      className="bg-black text-white hover:bg-transparent hover:text-black border border-black font-bold text-[9px] tracking-wider uppercase px-4 py-3 rounded-none transition"
+                      className="bg-foreground text-background hover:bg-transparent hover:text-foreground border border-foreground font-bold text-[9px] tracking-wider uppercase px-4 py-3 rounded-none transition"
                     >
                       Apply
                     </button>
@@ -553,7 +553,7 @@ export default function Booking() {
                   <button
                     onClick={handleProcessMockPayment}
                     disabled={paymentLoading}
-                    className="w-full bg-black text-white hover:bg-transparent hover:text-black border border-black font-bold text-[10px] tracking-[0.2em] uppercase py-4.5 px-6 rounded-none transition duration-300 disabled:opacity-50 flex justify-center items-center"
+                    className="w-full bg-foreground text-background hover:bg-transparent hover:text-foreground border border-foreground font-bold text-[10px] tracking-[0.2em] uppercase py-4.5 px-6 rounded-none transition duration-300 disabled:opacity-50 flex justify-center items-center"
                   >
                     {paymentLoading ? "PROCESSING..." : "BOOK NOW"}
                   </button>
@@ -561,7 +561,7 @@ export default function Booking() {
 
                 <button
                   onClick={() => setStep(1)}
-                  className="text-[9px] font-bold text-muted-foreground hover:text-black transition uppercase tracking-wider self-start"
+                  className="text-[9px] font-bold text-muted-foreground hover:text-foreground transition uppercase tracking-wider self-start"
                 >
                   ← Modify service requirements
                 </button>
@@ -570,11 +570,11 @@ export default function Booking() {
 
             {/* ── STEP 3: LIVE DISPATCH TRACKING ── */}
             {step === 3 && booking && (
-              <div className="bg-white border border-border/60 p-6 rounded-none flex flex-col gap-6">
+              <div className="bg-card border border-border/60 p-6 rounded-none flex flex-col gap-6">
                 <div className="border-b border-border/40 pb-5 flex flex-wrap gap-4 justify-between items-center">
                   <div>
                     <span className="text-[9px] uppercase font-bold text-muted-foreground tracking-widest">Active Dispatch Coordinates</span>
-                    <h3 className="font-luxury text-lg font-black tracking-wider text-black mt-0.5">TRACKING TECHNICIAN</h3>
+                    <h3 className="font-luxury text-lg font-black tracking-wider text-foreground mt-0.5">TRACKING TECHNICIAN</h3>
                   </div>
 
                   {eta !== null && (
@@ -598,14 +598,14 @@ export default function Booking() {
                     )}
                   </MapContainer>
                   {/* Map Controls */}
-                  <span className="absolute bottom-2 left-2 text-[9px] uppercase font-bold tracking-wider text-muted-foreground bg-white/80 px-2 py-0.5 border border-border z-[1000]">
+                  <span className="absolute bottom-2 left-2 text-[9px] uppercase font-bold tracking-wider text-muted-foreground bg-card/80 px-2 py-0.5 border border-border z-[1000]">
                     Live GPS Active
                   </span>
                 </div>
 
                 <div className="flex flex-col gap-4">
                   <div className="p-4 bg-muted/40 border border-border/60 rounded-none text-xs font-semibold leading-relaxed text-muted-foreground">
-                    <p className="text-black uppercase font-bold text-[10px] tracking-wider mb-1">Dispatch Pipeline Status</p>
+                    <p className="text-foreground uppercase font-bold text-[10px] tracking-wider mb-1">Dispatch Pipeline Status</p>
                     <p>✓ Order Index: #{booking.id}</p>
                     <p>✓ Payment Sandbox: SUCCESSFUL (₹{booking.payment_amount})</p>
                     <p>✓ Route State: Technician Ramesh is in route. Live vector calculations update coordinates periodically.</p>
@@ -620,7 +620,7 @@ export default function Booking() {
                     </button>
                     <button
                       onClick={handleCompleteRepair}
-                      className="flex-1 bg-black text-white hover:bg-transparent hover:text-black border border-black font-bold text-[9px] tracking-widest uppercase py-3.5 px-6 rounded-none transition"
+                      className="flex-1 bg-foreground text-background hover:bg-transparent hover:text-foreground border border-foreground font-bold text-[9px] tracking-widest uppercase py-3.5 px-6 rounded-none transition"
                     >
                       Simulate Repair Done
                     </button>
@@ -634,8 +634,8 @@ export default function Booking() {
           {/* Right Panel: Curated Campaign Video Loop (Gucci Style Visual Space) */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             
-            {/* Visual campaign box with active video loop */}
-            <div className="relative h-[340px] md:h-[480px] bg-[#eae4da] border border-border/60 overflow-hidden flex flex-col justify-end p-6 text-white shadow-xl">
+            {/* Visual campaign box with active video loop — fixed dark scrim, independent of theme */}
+            <div className="relative h-[340px] md:h-[480px] bg-[#1c1626] border border-border/60 overflow-hidden flex flex-col justify-end p-6 text-[#f8f4ec] shadow-xl">
               <video
                 autoPlay
                 loop
@@ -645,33 +645,33 @@ export default function Booking() {
               >
                 <source src="/Home_service_professionals_in_mo…_202607212149.mp4" type="video/mp4" />
               </video>
-              <div className="absolute inset-0 bg-black/25 z-0" />
-              
+              <div className="absolute inset-0 bg-[#1c1626]/30 z-0" />
+
               <div className="relative z-10 flex flex-col gap-2">
-                <span className="text-[9px] font-bold tracking-[0.25em] uppercase text-white/95">FIXIT CONCIERGE</span>
-                <h4 className="font-luxury text-lg font-black tracking-wider text-white">THE CRAFT OF REPAIR</h4>
-                <p className="text-[10px] text-white/85 leading-relaxed font-semibold">
+                <span className="text-[9px] font-bold tracking-[0.25em] uppercase text-accent">FIXIT CONCIERGE</span>
+                <h4 className="font-luxury text-lg font-black tracking-wider text-[#f8f4ec]">THE CRAFT OF REPAIR</h4>
+                <p className="text-[10px] text-[#f8f4ec]/85 leading-relaxed font-semibold">
                   Our vetted domestic specialists utilize ISO-certified training pipelines to carry out precision restoration.
                 </p>
               </div>
             </div>
 
             {/* Guaranteed Support Checklist below visual space */}
-            <div className="bg-white border border-border/60 p-5 rounded-none flex flex-col gap-4">
-              <h4 className="text-[10px] font-bold text-black uppercase tracking-[0.15em] border-b border-border/40 pb-2">
+            <div className="bg-card border border-border/60 p-5 rounded-none flex flex-col gap-4">
+              <h4 className="text-[10px] font-bold text-foreground uppercase tracking-[0.15em] border-b border-border/40 pb-2">
                 Guaranteed Support
               </h4>
               <div className="flex flex-col gap-3.5 text-xs text-muted-foreground font-semibold">
                 <div className="flex gap-3">
-                  <ShieldCheck className="w-5 h-5 text-black shrink-0" />
+                  <ShieldCheck className="w-5 h-5 text-foreground shrink-0" />
                   <p>₹10,000 damage protection insurance coverage included on every booking order.</p>
                 </div>
                 <div className="flex gap-3">
-                  <Star className="w-5 h-5 text-black shrink-0" />
+                  <Star className="w-5 h-5 text-foreground shrink-0" />
                   <p>Highest-rated local professionals matched dynamically based on verified skills scores.</p>
                 </div>
                 <div className="flex gap-3">
-                  <Info className="w-5 h-5 text-black shrink-0" />
+                  <Info className="w-5 h-5 text-foreground shrink-0" />
                   <p>Cancel or reschedule bookings freely up to 2 hours before the technician dispatches.</p>
                 </div>
               </div>
@@ -691,7 +691,7 @@ export default function Booking() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+              className="fixed inset-0 bg-foreground/60 backdrop-blur-xs"
               onClick={() => setShowPaymentModal(false)}
             />
             
@@ -699,18 +699,18 @@ export default function Booking() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative bg-white border border-border/60 rounded-none w-full max-w-md p-6 overflow-hidden text-foreground shadow-2xl z-10"
+              className="relative bg-card border border-border/60 rounded-none w-full max-w-md p-6 overflow-hidden text-foreground shadow-2xl z-10"
             >
               <div className="flex justify-between items-center pb-4 border-b border-border/40">
                 <div>
                   <span className="text-[8px] bg-amber-500/10 text-amber-600 border border-amber-500/25 px-2 py-0.5 rounded-none font-bold uppercase tracking-wider">
                     Razorpay Sandbox
                   </span>
-                  <h3 className="font-luxury text-sm font-black tracking-widest text-black mt-1">SECURE TRANSACTION</h3>
+                  <h3 className="font-luxury text-sm font-black tracking-widest text-foreground mt-1">SECURE TRANSACTION</h3>
                 </div>
                 <button 
                   onClick={() => setShowPaymentModal(false)}
-                  className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-black transition"
+                  className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -719,11 +719,11 @@ export default function Booking() {
               <div className="py-6 flex flex-col gap-4 text-xs font-semibold text-muted-foreground">
                 <div className="flex justify-between items-center bg-muted/30 p-3 border border-border/60 rounded-none">
                   <span>Grand Total Payable</span>
-                  <span className="text-lg font-serif font-black text-black">₹{finalTotal}</span>
+                  <span className="text-lg font-serif font-black text-foreground">₹{finalTotal}</span>
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[10px] font-bold text-black uppercase tracking-wider">Dummy Card Number</label>
+                  <label className="text-[10px] font-bold text-foreground uppercase tracking-wider">Dummy Card Number</label>
                   <input
                     type="text"
                     defaultValue="4111 2222 3333 4444"
@@ -734,7 +734,7 @@ export default function Booking() {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-[10px] font-bold text-black uppercase tracking-wider">Expiry (MM/YY)</label>
+                    <label className="text-[10px] font-bold text-foreground uppercase tracking-wider">Expiry (MM/YY)</label>
                     <input
                       type="text"
                       defaultValue="12/29"
@@ -743,7 +743,7 @@ export default function Booking() {
                     />
                   </div>
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-[10px] font-bold text-black uppercase tracking-wider">CVV Code</label>
+                    <label className="text-[10px] font-bold text-foreground uppercase tracking-wider">CVV Code</label>
                     <input
                       type="password"
                       defaultValue="123"
@@ -772,7 +772,7 @@ export default function Booking() {
                   type="button"
                   onClick={handleProcessMockPayment}
                   disabled={paymentLoading}
-                  className="flex-1 bg-black text-white hover:bg-transparent hover:text-black border border-black font-bold text-[9px] tracking-widest uppercase py-3.5 px-6 rounded-none transition duration-300 disabled:opacity-50"
+                  className="flex-1 bg-foreground text-background hover:bg-transparent hover:text-foreground border border-foreground font-bold text-[9px] tracking-widest uppercase py-3.5 px-6 rounded-none transition duration-300 disabled:opacity-50"
                 >
                   {paymentLoading ? "Authorizing..." : "PAY & DISPATCH"}
                 </button>

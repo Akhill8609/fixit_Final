@@ -258,7 +258,7 @@ export default function Diagnose() {
         {/* Page Header */}
         <div className="max-w-4xl mx-auto flex flex-col items-center justify-center h-full text-center px-4">
           <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-primary mb-2 bg-primary/10 px-3 py-1">GROQ AI POWERED</span>
-          <h1 className="font-luxury text-4xl md:text-5xl font-black tracking-[0.1em] text-black mb-4 uppercase">
+          <h1 className="font-luxury text-4xl md:text-5xl font-black tracking-[0.1em] text-foreground mb-4 uppercase">
             {t('diagnose.title')}
           </h1>
           <p className="text-xs font-semibold text-muted-foreground max-w-lg tracking-wider">
@@ -269,7 +269,7 @@ export default function Diagnose() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* ── Input Section (Form) ── */}
-          <div className="lg:col-span-5 bg-white border border-border/60 p-6 rounded-none flex flex-col gap-6">
+          <div className="lg:col-span-5 bg-card border border-border/60 p-6 rounded-none flex flex-col gap-6">
             <h3 className="font-luxury text-sm font-black tracking-widest border-b border-border/40 pb-3">{t('diagnose.input_params')}</h3>
 
             {/* Photo Uploader */}
@@ -277,9 +277,9 @@ export default function Diagnose() {
               <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground">{t('diagnose.upload_photos')}</label>
               
               {previews.length < 3 && (
-                <label className="border-2 border-dashed border-border/80 hover:border-black p-6 rounded-none flex flex-col items-center justify-center cursor-pointer transition bg-[#FAF9F6]">
-                  <Upload className="w-6 h-6 text-black/50 mb-2" />
-                  <span className="text-xs font-bold text-black uppercase tracking-wider">{t('diagnose.select_files')}</span>
+                <label className="border-2 border-dashed border-border/80 hover:border-foreground p-6 rounded-none flex flex-col items-center justify-center cursor-pointer transition bg-muted">
+                  <Upload className="w-6 h-6 text-foreground/50 mb-2" />
+                  <span className="text-xs font-bold text-foreground uppercase tracking-wider">{t('diagnose.select_files')}</span>
                   <span className="text-[9px] text-muted-foreground mt-0.5 font-semibold">JPEG, PNG, WebP up to 5MB</span>
                   <input 
                     type="file" 
@@ -300,12 +300,12 @@ export default function Diagnose() {
                       <button
                         type="button"
                         onClick={() => removeFile(idx)}
-                        className="absolute top-1 right-1 bg-black/80 text-white p-1 hover:bg-red-600 transition"
+                        className="absolute top-1 right-1 bg-foreground/80 text-background p-1 hover:bg-red-600 transition"
                       >
                         <Trash2 className="w-3 h-3" />
                       </button>
                       {idx === 0 && (
-                        <span className="absolute bottom-1 left-1 bg-black text-white text-[7px] font-bold px-1 py-0.5 uppercase tracking-wider">
+                        <span className="absolute bottom-1 left-1 bg-foreground text-background text-[7px] font-bold px-1 py-0.5 uppercase tracking-wider">
                           Primary
                         </span>
                       )}
@@ -322,7 +322,7 @@ export default function Diagnose() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Describe the issue (e.g. Boiler is dripping water from relief valve...)"
-                className="w-full border border-border/60 bg-[#FAF9F6] p-3 text-xs focus:outline-none focus:border-black min-h-[100px] font-medium resize-none"
+                className="w-full border border-border/60 bg-muted p-3 text-xs focus:outline-none focus:border-foreground min-h-[100px] font-medium resize-none"
               />
             </div>
 
@@ -345,7 +345,7 @@ export default function Diagnose() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="p-3 border border-border/80 hover:bg-muted text-black transition"
+                  className="p-3 border border-border/80 hover:bg-muted text-foreground transition"
                   title="Reset inputs"
                 >
                   <RotateCcw className="w-4 h-4" />
@@ -356,7 +356,7 @@ export default function Diagnose() {
                 type="button"
                 onClick={handleSubmit}
                 disabled={loading || (imageFiles.length === 0 && !description.trim())}
-                className="flex-1 bg-black text-white hover:bg-black/90 font-bold text-[10px] tracking-[0.2em] uppercase py-3 rounded-none disabled:opacity-50 transition flex items-center justify-center gap-2"
+                className="flex-1 bg-foreground text-background hover:bg-foreground/90 font-bold text-[10px] tracking-[0.2em] uppercase py-3 rounded-none disabled:opacity-50 transition flex items-center justify-center gap-2"
               >
                 <Sparkles className="w-4 h-4" />
                 {t('diagnose.btn_diagnose')}
@@ -365,14 +365,14 @@ export default function Diagnose() {
           </div>
 
           {/* ── Diagnostic Results (Output) ── */}
-          <div className="lg:col-span-7 bg-white border border-border/60 p-6 rounded-none min-h-[400px] flex flex-col gap-6">
+          <div className="lg:col-span-7 bg-card border border-border/60 p-6 rounded-none min-h-[400px] flex flex-col gap-6">
             <h3 className="font-luxury text-sm font-black tracking-widest border-b border-border/40 pb-3">{t('diagnose.analysis_summary')}</h3>
 
             {/* Empty State */}
             {!result && !loading && (
               <div className="flex-1 flex flex-col items-center justify-center text-center p-8 text-muted-foreground">
-                <Sparkles className="w-10 h-10 mb-3 text-black/30" />
-                <p className="font-luxury text-xs font-black tracking-wider text-black">{t('diagnose.waiting')}</p>
+                <Sparkles className="w-10 h-10 mb-3 text-foreground/30" />
+                <p className="font-luxury text-xs font-black tracking-wider text-foreground">{t('diagnose.waiting')}</p>
                 <p className="text-[11px] mt-1 max-w-sm font-semibold">{t('diagnose.waiting_desc')}</p>
               </div>
             )}
@@ -380,9 +380,9 @@ export default function Diagnose() {
             {/* Loading State */}
             {loading && (
               <div className="flex-1 flex flex-col items-center justify-center text-center p-8 gap-4">
-                <div className="w-8 h-8 border-2 border-muted border-t-black rounded-full animate-spin"></div>
+                <div className="w-8 h-8 border-2 border-muted border-t-foreground rounded-full animate-spin"></div>
                 <div className="flex flex-col gap-1">
-                  <p className="font-luxury text-xs font-black tracking-wider text-black">Diagnosing Issue</p>
+                  <p className="font-luxury text-xs font-black tracking-wider text-foreground">Diagnosing Issue</p>
                   <p className="text-[10px] text-muted-foreground animate-pulse font-semibold">{loadingMessages[loadingMsgIdx]}</p>
                 </div>
               </div>
@@ -404,7 +404,7 @@ export default function Diagnose() {
                     <div className="relative w-12 h-12 flex items-center justify-center">
                       <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
                         <path className="text-muted" strokeWidth="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        <path className="text-black" strokeDasharray={`${result.confidence * 100}, 100`} strokeWidth="3" strokeLinecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path className="text-foreground" strokeDasharray={`${result.confidence * 100}, 100`} strokeWidth="3" strokeLinecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                       </svg>
                       <span className="absolute text-[10px] font-black">{Math.round(result.confidence * 100)}%</span>
                     </div>
@@ -417,7 +417,7 @@ export default function Diagnose() {
                 </div>
 
                 {/* Root Cause Card */}
-                <div className="bg-[#FAF9F6] border border-border/60 p-4 rounded-none">
+                <div className="bg-muted border border-border/60 p-4 rounded-none">
                   <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Detected Root Cause</p>
                   <p className="text-xs font-semibold leading-relaxed">{result.root_cause}</p>
                 </div>
@@ -435,41 +435,41 @@ export default function Diagnose() {
 
                 {/* Before/After Repair Comparison */}
                 <div className="flex flex-col gap-3">
-                  <h4 className="text-[10px] uppercase font-bold tracking-[0.15em] text-[#111111]">Resolved Fix Comparison Preview</h4>
+                  <h4 className="text-[10px] uppercase font-bold tracking-[0.15em] text-foreground">Resolved Fix Comparison Preview</h4>
                   <ComparisonSlider beforeImage={finalBeforeImage} afterImage={finalAfterImage} />
                 </div>
 
                 {/* Parts Requirement checklist */}
                 {result.parts_required?.length > 0 && (
                   <div className="flex flex-col gap-3">
-                    <h4 className="text-[10px] uppercase font-bold tracking-[0.15em] text-[#111111]">Required Material Checklist</h4>
+                    <h4 className="text-[10px] uppercase font-bold tracking-[0.15em] text-foreground">Required Material Checklist</h4>
                     <div className="border border-border/60 rounded-none overflow-hidden divide-y divide-border/40">
                       {result.parts_required.map((p, idx) => (
-                        <div key={idx} className="flex justify-between items-center p-3 text-xs bg-[#FAF9F6] odd:bg-white">
+                        <div key={idx} className="flex justify-between items-center p-3 text-xs bg-muted odd:bg-card">
                           <span className="font-semibold">{p.item}</span>
                           <span className="text-muted-foreground font-medium">Qty: {p.qty} · ₹{p.total_cost}</span>
                         </div>
                       ))}
                     </div>
                     <p className="text-right text-xs font-bold text-muted-foreground">
-                      Material Total Cost: <span className="text-black">₹{result.material_cost_total}</span>
+                      Material Total Cost: <span className="text-foreground">₹{result.material_cost_total}</span>
                     </p>
                   </div>
                 )}
 
                 {/* Pricing / Estimates */}
                 {result.professional_quote && (
-                  <div className="bg-[#FAF9F6] border border-border/60 p-5 rounded-none flex justify-between items-center">
+                  <div className="bg-muted border border-border/60 p-5 rounded-none flex justify-between items-center">
                     <div>
                       <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">Service Quote Estimate</p>
-                      <p className="text-3xl font-black text-black mt-1 font-serif">₹{result.professional_quote.labor_estimate + result.professional_quote.material_cost}</p>
+                      <p className="text-3xl font-black text-foreground mt-1 font-serif">₹{result.professional_quote.labor_estimate + result.professional_quote.material_cost}</p>
                       <p className="text-[9px] text-muted-foreground mt-1.5 font-semibold">
                         Labor: ₹{result.professional_quote.labor_estimate} + Parts: ₹{result.professional_quote.material_cost}
                       </p>
                     </div>
                     <Link
                       to={`/booking?autoMatch=true&labor=${result.professional_quote.labor_estimate}&material=${result.professional_quote.material_cost}&issue=${encodeURIComponent(result.issue)}`}
-                      className="bg-black text-white font-bold text-[10px] uppercase tracking-wider py-3 px-5 hover:bg-gray-900 transition flex items-center gap-1"
+                      className="bg-foreground text-background font-bold text-[10px] uppercase tracking-wider py-3 px-5 hover:bg-foreground/90 transition flex items-center gap-1"
                     >
                       Book Specialist <ChevronRight className="w-4 h-4" />
                     </Link>
@@ -478,14 +478,14 @@ export default function Diagnose() {
 
                 {/* Preventive Maintenance Suggestions */}
                 {result.preventive_maintenance && result.preventive_maintenance.length > 0 && (
-                  <div className="bg-[#FAF9F6] border border-border/60 p-5 flex flex-col gap-3">
-                    <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] flex items-center gap-1.5 text-black">
+                  <div className="bg-muted border border-border/60 p-5 flex flex-col gap-3">
+                    <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] flex items-center gap-1.5 text-foreground">
                       <Lightbulb className="w-4 h-4" /> Preventive Maintenance Suggestions
                     </h4>
                     <div className="flex flex-col gap-2 text-xs font-semibold text-muted-foreground">
                       {result.preventive_maintenance.map((tip, idx) => (
                         <div key={idx} className="flex items-start gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-black shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-foreground shrink-0 mt-0.5" />
                           <span>{tip}</span>
                         </div>
                       ))}
@@ -509,14 +509,14 @@ export default function Diagnose() {
                   </h4>
 
                   {chatMessages.length > 0 && (
-                    <div className="flex flex-col gap-3 max-h-60 overflow-y-auto p-4 bg-[#FAF9F6] border border-border/60">
+                    <div className="flex flex-col gap-3 max-h-60 overflow-y-auto p-4 bg-muted border border-border/60">
                       {chatMessages.map((m, idx) => (
                         <div
                           key={idx}
                           className={`p-3 text-xs leading-relaxed ${
                             m.role === 'user'
-                              ? 'bg-black text-white self-end max-w-[80%]'
-                              : 'bg-white border border-border/60 text-black self-start max-w-[90%]'
+                              ? 'bg-foreground text-background self-end max-w-[80%]'
+                              : 'bg-card border border-border/60 text-foreground self-start max-w-[90%]'
                           }`}
                         >
                           <p className="font-semibold whitespace-pre-line">{m.content}</p>
@@ -531,12 +531,12 @@ export default function Diagnose() {
                       value={chatInput}
                       onChange={(e) => setChatInput(e.target.value)}
                       placeholder="Ask follow-up questions (e.g. What tools are needed? Is it safe?)"
-                      className="flex-1 border border-border/60 bg-white p-3 text-xs focus:outline-none focus:border-black font-semibold"
+                      className="flex-1 border border-border/60 bg-card p-3 text-xs focus:outline-none focus:border-foreground font-semibold"
                     />
                     <button
                       type="submit"
                       disabled={chatLoading || !chatInput.trim()}
-                      className="bg-black text-white hover:bg-gray-900 px-5 py-3 font-bold text-[10px] uppercase tracking-wider disabled:opacity-40 flex items-center gap-1"
+                      className="bg-foreground text-background hover:bg-foreground/90 px-5 py-3 font-bold text-[10px] uppercase tracking-wider disabled:opacity-40 flex items-center gap-1"
                     >
                       <Send className="w-3.5 h-3.5" /> Send
                     </button>
