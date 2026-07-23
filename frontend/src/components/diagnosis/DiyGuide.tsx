@@ -75,8 +75,8 @@ export default function DiyGuide({
 
         <div className="border-t border-border/40 pt-4 mt-2">
           <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest mb-3">Next Action Step:</p>
-          <a 
-            href="/booking" 
+          <a
+            href="/client/booking"
             className="w-full text-center inline-block bg-black hover:bg-transparent hover:text-black border border-black text-white font-bold text-[10px] tracking-[0.2em] uppercase py-4 px-6 rounded-none transition duration-300"
           >
             Dispatch Certified Technician

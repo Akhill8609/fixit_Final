@@ -1,17 +1,21 @@
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 
 import Home from "./pages/Home";
 import Solutions from "./pages/Solutions";
-import Dashboard from "./pages/Dashboard";
-import Diagnose from "./pages/Diagnose";
-import Booking from "./pages/Booking";
-import HomeHealth from "./pages/HomeHealth";
 import Admin from "./pages/Admin";
-import ProDashboard from "./pages/ProDashboard";
-import Profile from "./pages/Profile";
-import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
+
+import ClientDashboard from "./pages/client/Dashboard";
+import ClientDiagnose from "./pages/client/Diagnose";
+import ClientBooking from "./pages/client/Booking";
+import ClientHomeHealth from "./pages/client/HomeHealth";
+import ClientProfile from "./pages/client/Profile";
+import ClientSettings from "./pages/client/Settings";
+
+import TechnicianDashboard from "./pages/technician/TechnicianDashboard";
+import TechnicianProfile from "./pages/technician/TechnicianProfile";
+import TechnicianSettings from "./pages/technician/TechnicianSettings";
 
 function App() {
   const location = useLocation();
@@ -29,19 +33,30 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/solutions" element={<Solutions />} />
 
-          {/* Client Portals */}
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/diagnose" element={<Diagnose />} />
-          <Route path="/booking" element={<Booking />} />
-          <Route path="/home-health" element={<HomeHealth />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/settings" element={<Settings />} />
+          {/* Client Portal */}
+          <Route path="/client/dashboard" element={<ClientDashboard />} />
+          <Route path="/client/diagnose" element={<ClientDiagnose />} />
+          <Route path="/client/booking" element={<ClientBooking />} />
+          <Route path="/client/home-health" element={<ClientHomeHealth />} />
+          <Route path="/client/profile" element={<ClientProfile />} />
+          <Route path="/client/settings" element={<ClientSettings />} />
 
           {/* Technician Portal */}
-          <Route path="/pro-dashboard" element={<ProDashboard />} />
+          <Route path="/technician/dashboard" element={<TechnicianDashboard />} />
+          <Route path="/technician/profile" element={<TechnicianProfile />} />
+          <Route path="/technician/settings" element={<TechnicianSettings />} />
 
           {/* Admin Portal */}
           <Route path="/admin" element={<Admin />} />
+
+          {/* Legacy path redirects */}
+          <Route path="/dashboard" element={<Navigate to="/client/dashboard" replace />} />
+          <Route path="/diagnose" element={<Navigate to="/client/diagnose" replace />} />
+          <Route path="/booking" element={<Navigate to="/client/booking" replace />} />
+          <Route path="/home-health" element={<Navigate to="/client/home-health" replace />} />
+          <Route path="/profile" element={<Navigate to="/client/profile" replace />} />
+          <Route path="/settings" element={<Navigate to="/client/settings" replace />} />
+          <Route path="/pro-dashboard" element={<Navigate to="/technician/dashboard" replace />} />
 
           {/* Fallback */}
           <Route path="*" element={<NotFound />} />

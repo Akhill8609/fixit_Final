@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 import SidebarLayout from '@/components/common/SidebarLayout'
 import { User, Building, MapPin, Plus, Trash2, Home, Briefcase, Landmark, X } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
-import { Navigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 export default function Profile() {

@@ -73,25 +73,25 @@ export default function SidebarLayout({ children }: Readonly<SidebarLayoutProps>
       return [
         { label: 'Admin Portal', path: '/admin' },
         { label: 'Platform Bookings', path: '/admin' },
-        { label: 'Settings', path: '/settings' }
+        { label: 'Settings', path: '/admin' }
       ]
     }
-    
+
     if (role === 'technician') {
       return [
-        { label: 'Pro Console', path: '/pro-dashboard' },
-        { label: 'Availability', path: '/pro-dashboard' },
-        { label: 'Settings', path: '/settings' }
+        { label: t('nav.pro_console'), path: '/technician/dashboard' },
+        { label: t('nav.my_profile'), path: '/technician/profile' },
+        { label: t('nav.settings'), path: '/technician/settings' }
       ]
     }
-    
+
     return [
-      { label: t('nav.dashboard'), path: '/dashboard' },
-      { label: t('nav.ai_diagnosis'), path: '/diagnose' },
-      { label: t('nav.book_pro'), path: '/booking' },
-      { label: t('nav.home_health'), path: '/home-health' },
-      { label: t('nav.properties'), path: '/profile' },
-      { label: t('nav.settings'), path: '/settings' }
+      { label: t('nav.dashboard'), path: '/client/dashboard' },
+      { label: t('nav.ai_diagnosis'), path: '/client/diagnose' },
+      { label: t('nav.book_pro'), path: '/client/booking' },
+      { label: t('nav.home_health'), path: '/client/home-health' },
+      { label: t('nav.properties'), path: '/client/profile' },
+      { label: t('nav.settings'), path: '/client/settings' }
     ]
   }
 
@@ -101,8 +101,8 @@ export default function SidebarLayout({ children }: Readonly<SidebarLayoutProps>
     setProfileDropdownOpen(false)
     await loginMock(role)
     if (role === 'admin') navigate('/admin')
-    else if (role === 'technician') navigate('/pro-dashboard')
-    else navigate('/dashboard')
+    else if (role === 'technician') navigate('/technician/dashboard')
+    else navigate('/client/dashboard')
   }
 
   const handleLogout = async () => {
