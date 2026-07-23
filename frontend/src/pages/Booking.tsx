@@ -25,6 +25,20 @@ import {
   Heart
 } from 'lucide-react'
 import SidebarLayout from '@/components/common/SidebarLayout'
+import { MapContainer, TileLayer, Marker } from 'react-leaflet'
+import 'leaflet/dist/leaflet.css'
+import L from 'leaflet'
+
+// Create custom icons for Leaflet
+const driverIcon = L.divIcon({
+  className: 'custom-driver-icon',
+  html: `<div class="flex flex-col items-center gap-1 z-10 w-24 -ml-8"><div class="w-8 h-8 bg-black rounded-full border border-white flex items-center justify-center shadow-2xl text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4.5 h-4.5 animate-spin" style="animation-duration: 4s;"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div><span class="bg-black text-white text-[8px] font-bold px-1.5 py-0.5 rounded-none uppercase tracking-wider shadow">Ramesh (Pro)</span></div>`
+});
+
+const propertyIcon = L.divIcon({
+  className: 'custom-property-icon',
+  html: `<div class="flex flex-col items-center gap-1 z-10 w-24 -ml-8 mt-4"><div class="w-3 h-3 bg-red-600 rounded-full animate-ping absolute"></div><div class="w-3.5 h-3.5 bg-red-600 rounded-full border-2 border-white flex items-center justify-center shadow-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-2 h-2 text-white"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><span class="bg-black text-white text-[8px] font-bold px-1.5 py-0.5 rounded-none uppercase tracking-wider shadow">Property</span></div>`
+});
 import { useAuthStore } from '@/store/authStore'
 import { Button } from '@/components/ui/button'
 
@@ -62,17 +76,57 @@ export default function Booking() {
   const queryCategory = searchParams.get('category') || 'plumbing'
   const queryLabor = searchParams.get('labor')
   const queryMaterial = searchParams.get('material')
+  const queryIssue = searchParams.get('issue') || ''
 
-  const [step, setStep] = useState(1)
+  const [step, setStep] = useState<1 | 2 | 3>(1)
+  const [propertyId, setPropertyId] = useState('')
+  const [category, setCategory] = useState(queryCategory)
+  const [issue, setIssue] = useState(queryIssue)
+  const [scheduleType, setScheduleType] = useState<'instant' | 'scheduled'>('instant')
+  const [scheduledTime, setScheduledTime] = useState('')
+
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  // Booking parameters
-  const [propertyId, setPropertyId] = useState<number>(0)
-  const [category, setCategory] = useState(queryCategory)
-  const [issue, setIssue] = useState('')
-  const [scheduleType, setScheduleType] = useState<'instant' | 'scheduled'>('instant')
-  const [scheduledTime, setScheduledTime] = useState('')
+  // AI Diagnosis session state linkage
+  const [diagnosisImage, setDiagnosisImage] = useState<string | null>(null)
+  const [sessionLabor, setSessionLabor] = useState<number | null>(null)
+  const [sessionMaterial, setSessionMaterial] = useState<number | null>(null)
+
+  useEffect(() => {
+    const saved = sessionStorage.getItem('activeDiagnosis')
+    let currentCategory = category
+    if (saved) {
+      try {
+        const data = JSON.parse(saved)
+        if (data.issue) setIssue(data.issue)
+        if (data.category && queryCategory === 'plumbing') {
+          currentCategory = data.category.toLowerCase()
+          setCategory(currentCategory)
+        }
+        if (data.image) setDiagnosisImage(data.image)
+        if (data.labor) setSessionLabor(data.labor)
+        if (data.material) setSessionMaterial(data.material)
+      } catch (e) {}
+    }
+
+    if (searchParams.get('autoMatch') === 'true') {
+      setLoading(true)
+      axios.get(`${API_BASE}/api/bookings/technicians`, {
+        params: { category: currentCategory }
+      }).then(res => {
+        if (res.data.length > 0) {
+          setTechnicians(res.data)
+          setSelectedTech(res.data[0])
+          setStep(2)
+        }
+      }).catch(err => {
+        console.error(err)
+      }).finally(() => {
+        setLoading(false)
+      })
+    }
+  }, [queryCategory, searchParams])
 
   // Technician list & selection
   const [technicians, setTechnicians] = useState<Technician[]>([])
@@ -126,10 +180,13 @@ export default function Booking() {
 
   // Material & Labor pricing matrix — use AI diagnosis values from URL if available
   const getPricingMatrix = useCallback(() => {
-    if (queryLabor || queryMaterial) {
+    const finalLabor = queryLabor ? parseInt(queryLabor, 10) : sessionLabor;
+    const finalMaterial = queryMaterial ? parseInt(queryMaterial, 10) : sessionMaterial;
+
+    if (finalLabor || finalMaterial) {
       return {
-        labor: queryLabor ? parseInt(queryLabor, 10) : 800,
-        materials: queryMaterial ? parseInt(queryMaterial, 10) : 400
+        labor: finalLabor || 800,
+        materials: finalMaterial || 400
       }
     }
     switch(category) {
@@ -138,7 +195,7 @@ export default function Booking() {
       case 'handyman': return { labor: 900, materials: 350 }
       default: return { labor: 1600, materials: 750 }
     }
-  }, [category, queryLabor, queryMaterial])
+  }, [category, queryLabor, queryMaterial, sessionLabor, sessionMaterial])
 
   const priceMatrix = getPricingMatrix()
   const laborEstimate = priceMatrix.labor
@@ -181,7 +238,7 @@ export default function Booking() {
     setPaymentLoading(true)
     try {
       const payload = {
-        property_id: propertyId,
+        property_id: propertyId || null,
         category,
         issue_description: issue,
         scheduled_time: scheduleType === 'instant' ? new Date().toISOString() : scheduledTime,
@@ -356,6 +413,15 @@ export default function Booking() {
                       placeholder="Specify the issue details (e.g. pipe leaks, switch issues, fan replacement...)"
                       className="w-full border border-border bg-white rounded-none p-3 text-xs resize-none h-24 focus:outline-none focus:border-black font-semibold"
                     />
+                    {diagnosisImage && (
+                      <div className="mt-1 flex gap-3 p-3 bg-[#FAF9F6] border border-border/60 items-center">
+                        <img src={diagnosisImage} alt="Diagnosis" className="w-12 h-12 object-cover border border-border/60" />
+                        <div className="flex flex-col">
+                          <span className="text-[9px] uppercase font-bold tracking-widest text-primary">AI Diagnosis Context Linked</span>
+                          <span className="text-xs font-semibold text-muted-foreground mt-0.5">Technicians will review this image and your diagnosis.</span>
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   {/* Schedule */}
@@ -492,10 +558,11 @@ export default function Booking() {
                   </div>
 
                   <button
-                    onClick={() => setShowPaymentModal(true)}
-                    className="w-full bg-black text-white hover:bg-transparent hover:text-black border border-black font-bold text-[10px] tracking-[0.2em] uppercase py-4.5 px-6 rounded-none transition duration-300"
+                    onClick={handleProcessMockPayment}
+                    disabled={paymentLoading}
+                    className="w-full bg-black text-white hover:bg-transparent hover:text-black border border-black font-bold text-[10px] tracking-[0.2em] uppercase py-4.5 px-6 rounded-none transition duration-300 disabled:opacity-50 flex justify-center items-center"
                   >
-                    BOOK & PROCEED TO CHECKOUT
+                    {paymentLoading ? "PROCESSING..." : "BOOK NOW"}
                   </button>
                 </div>
 
@@ -525,42 +592,21 @@ export default function Booking() {
                   )}
                 </div>
 
-                {/* Map Sandbox Visualizer */}
-                <div className="relative h-64 bg-[#eae4da] border border-border/60 rounded-none flex items-center justify-center overflow-hidden">
-                  {/* Grid Lines Simulator */}
-                  <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#111_1px,transparent_1px)] [background-size:16px_16px]" />
-                  
-                  {/* Vector Path Lines */}
-                  <svg className="absolute inset-0 w-full h-full text-black/10" pointerEvents="none">
-                    <line x1="20%" y1="80%" x2="80%" y2="20%" stroke="currentColor" strokeWidth="2" strokeDasharray="6,6" />
-                  </svg>
-
-                  {/* Destination pin */}
-                  <div className="absolute left-[80%] top-[20%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1 z-10">
-                    <div className="w-3 h-3 bg-red-600 rounded-full animate-ping absolute" />
-                    <div className="w-3.5 h-3.5 bg-red-600 rounded-full border-2 border-white flex items-center justify-center shadow-lg">
-                      <MapPin className="w-2.5 h-2.5 text-white" />
-                    </div>
-                    <span className="bg-black text-white text-[8px] font-bold px-1.5 py-0.5 rounded-none uppercase tracking-wider shadow">Property</span>
-                  </div>
-
-                  {/* Driver pin */}
-                  <div 
-                    className="absolute transition-all duration-1000 ease-out flex flex-col items-center gap-1 z-10"
-                    style={{ 
-                      left: techCoordinates ? `${techCoordinates.lat}%` : '20%', 
-                      top: techCoordinates ? `${techCoordinates.lng}%` : '80%' 
-                    }}
-                  >
-                    <div className="w-8 h-8 bg-black rounded-full border border-white flex items-center justify-center shadow-2xl text-white">
-                      <Compass className="w-4.5 h-4.5 animate-spin" style={{ animationDuration: '4s' }} />
-                    </div>
-                    <span className="bg-black text-white text-[8px] font-bold px-1.5 py-0.5 rounded-none uppercase tracking-wider shadow">Ramesh (Pro)</span>
-                  </div>
-
+                {/* Real World Map Sandbox Visualizer */}
+                <div className="relative h-64 border border-border/60 rounded-none z-0">
+                  <MapContainer center={[12.9716, 77.5946]} zoom={13} style={{ height: '100%', width: '100%', zIndex: 0 }} zoomControl={false} scrollWheelZoom={false} doubleClickZoom={false} touchZoom={false}>
+                    <TileLayer
+                      url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+                      attribution='&copy; OpenStreetMap &copy; CARTO'
+                    />
+                    <Marker position={[12.9716, 77.5946]} icon={propertyIcon} />
+                    {techCoordinates && (
+                      <Marker position={[techCoordinates.lat, techCoordinates.lng]} icon={driverIcon} />
+                    )}
+                  </MapContainer>
                   {/* Map Controls */}
-                  <span className="absolute bottom-2 left-2 text-[9px] uppercase font-bold tracking-wider text-muted-foreground bg-white/80 px-2 py-0.5 border border-border">
-                    Vector GPS Active
+                  <span className="absolute bottom-2 left-2 text-[9px] uppercase font-bold tracking-wider text-muted-foreground bg-white/80 px-2 py-0.5 border border-border z-[1000]">
+                    Live GPS Active
                   </span>
                 </div>
 

@@ -86,13 +86,13 @@ export default function VoiceRecorder({ onTranscript }: Readonly<VoiceRecorderPr
 
   return (
     <div 
-      className={`border border-border/60 p-5 rounded-none flex items-center gap-5 transition duration-300 ${isRecording ? 'bg-red-500/5 border-red-500/30' : 'bg-[#FAF9F6] hover:border-black'}`}
+      className={`border border-border/60 p-4 rounded-none flex items-center gap-4 transition duration-300 ${isRecording ? 'bg-red-500/5 border-red-500/30' : 'bg-[#FAF9F6] hover:border-black'}`}
     >
       {/* Record Button */}
       <button
         type="button"
         onClick={toggleRecording}
-        className={`w-14 h-14 rounded-none flex items-center justify-center transition shrink-0 border ${
+        className={`w-12 h-12 rounded-none flex items-center justify-center transition shrink-0 border ${
           isRecording 
             ? 'bg-red-500 border-red-500 text-white animate-pulse' 
             : 'bg-black border-black text-white hover:bg-transparent hover:text-black'
@@ -103,7 +103,7 @@ export default function VoiceRecorder({ onTranscript }: Readonly<VoiceRecorderPr
       </button>
 
       {/* Status indicator */}
-      <div className="flex-1 flex flex-col justify-center h-14">
+      <div className="flex-1 flex flex-col justify-center h-12">
         {isRecording ? (
           <div className="flex flex-col gap-2 justify-center h-full">
             <span className="text-[10px] text-red-500 font-bold uppercase tracking-[0.2em]">

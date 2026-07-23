@@ -49,6 +49,13 @@ let initialUser: UserProfile = DEFAULT_USER
 try {
   if (cachedUserStr) {
     initialUser = JSON.parse(cachedUserStr)
+    // Force reset role to 'user' if they got stuck in technician mode accidentally
+    initialUser.role = 'user'
+    
+    // Ensure properties are reset if they were wiped by the technician mode
+    if (!initialUser.properties || initialUser.properties.length === 0) {
+      initialUser.properties = DEFAULT_USER.properties
+    }
   }
 } catch (e) {
   console.error("Failed to parse cached user:", e)

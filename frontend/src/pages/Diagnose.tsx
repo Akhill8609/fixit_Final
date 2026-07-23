@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import axios from 'axios'
+import { Link } from 'react-router-dom'
 import { 
   Upload, 
   Sparkles, 
@@ -182,6 +183,13 @@ export default function Diagnose() {
       })
 
       setResult(response.data)
+      sessionStorage.setItem('activeDiagnosis', JSON.stringify({
+        issue: response.data.issue,
+        category: response.data.category,
+        labor: response.data.professional_quote?.labor_estimate,
+        material: response.data.professional_quote?.material_cost,
+        image: previewUrls[0] || null
+      }))
     } catch (err: any) {
       console.error("Diagnosis error:", err)
       const msg = err.response?.data?.detail || "AI Diagnosis service encountered an error. Please try again."
@@ -224,7 +232,18 @@ export default function Diagnose() {
   }
 
   const catKey = result?.category?.toLowerCase() || 'default'
-  const compImages = COMP_IMAGES[catKey] || COMP_IMAGES.default
+  const defaultCompImages = COMP_IMAGES[catKey] || COMP_IMAGES.default
+
+  // Dynamically generate the comparison images if the user uploaded a photo
+  let finalBeforeImage = defaultCompImages.before
+  let finalAfterImage = defaultCompImages.after
+
+  if (previews.length > 0) {
+    finalBeforeImage = previews[0] // Use the actual uploaded image
+    // For a perfect geometric match, we use the EXACT SAME image for the 'After' state.
+    // The ComparisonSlider component will detect this and automatically overlay a digital AR 'Repair Simulation' effect.
+    finalAfterImage = previews[0] 
+  }
 
   return (
     <SidebarLayout>
@@ -409,7 +428,7 @@ export default function Diagnose() {
                 {/* Before/After Repair Comparison */}
                 <div className="flex flex-col gap-3">
                   <h4 className="text-[10px] uppercase font-bold tracking-[0.15em] text-[#111111]">Resolved Fix Comparison Preview</h4>
-                  <ComparisonSlider beforeImage={compImages.before} afterImage={compImages.after} />
+                  <ComparisonSlider beforeImage={finalBeforeImage} afterImage={finalAfterImage} />
                 </div>
 
                 {/* Parts Requirement checklist */}
@@ -435,17 +454,17 @@ export default function Diagnose() {
                   <div className="bg-[#FAF9F6] border border-border/60 p-5 rounded-none flex justify-between items-center">
                     <div>
                       <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">Service Quote Estimate</p>
-                      <p className="text-3xl font-black text-black mt-1 font-serif">{result.professional_quote.estimated_total}</p>
+                      <p className="text-3xl font-black text-black mt-1 font-serif">₹{result.professional_quote.labor_estimate + result.professional_quote.material_cost}</p>
                       <p className="text-[9px] text-muted-foreground mt-1.5 font-semibold">
                         Labor: ₹{result.professional_quote.labor_estimate} + Parts: ₹{result.professional_quote.material_cost}
                       </p>
                     </div>
-                    <a
-                      href={`/booking?category=${encodeURIComponent(result.category)}&labor=${result.professional_quote.labor_estimate}&material=${result.professional_quote.material_cost}`}
+                    <Link
+                      to={`/booking?autoMatch=true&labor=${result.professional_quote.labor_estimate}&material=${result.professional_quote.material_cost}&issue=${encodeURIComponent(result.issue)}`}
                       className="bg-black text-white font-bold text-[10px] uppercase tracking-wider py-3 px-5 hover:bg-gray-900 transition flex items-center gap-1"
                     >
                       Book Specialist <ChevronRight className="w-4 h-4" />
-                    </a>
+                    </Link>
                   </div>
                 )}
 

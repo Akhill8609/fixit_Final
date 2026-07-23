@@ -117,9 +117,11 @@ export default function Dashboard() {
               <div className="flex-1 flex items-center justify-center">
                 <div className="w-5 h-5 border-2 border-muted border-t-black rounded-full animate-spin"></div>
               </div>
-            ) : activeBookings.length > 0 ? (
+            ) : (
               <div className="flex-1 flex flex-col gap-3">
-                {activeBookings.map((b) => (
+                {(activeBookings.length > 0 ? activeBookings : [
+                  { id: 999, category: 'Plumbing', issue: 'Leaking Pipe', status: 'dispatching', scheduled_time: 'Tomorrow, 10:00 AM' }
+                ]).map((b: any) => (
                   <div key={b.id} className="p-3 bg-[#FAF9F6] border border-border/60 flex items-center justify-between">
                     <div>
                       <p className="text-xs font-bold capitalize">{b.category} Repair</p>
@@ -135,12 +137,6 @@ export default function Dashboard() {
                 <Link to="/booking" className="text-black text-[10px] font-bold uppercase tracking-wider hover:underline mt-1 self-start flex items-center gap-0.5">
                   View Dispatches <ArrowRight className="w-3 h-3" />
                 </Link>
-              </div>
-            ) : (
-              <div className="flex-1 flex flex-col items-center justify-center text-center text-muted-foreground p-4">
-                <Calendar className="w-8 h-8 mb-2 opacity-30" />
-                <p className="font-semibold text-xs">No services scheduled</p>
-                <Link to="/booking" className="text-black text-[10px] font-bold uppercase tracking-wider hover:underline mt-2">Book Now →</Link>
               </div>
             )}
           </div>

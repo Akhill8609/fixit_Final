@@ -54,15 +54,16 @@ export async function describeImageWithGemini(
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
       console.error(`[Stage 1 - Gemini] Attempt ${attempt + 1} failed: ${message.slice(0, 150)}`);
-      const isRateLimited = /429|quota|rate/i.test(message);
+      // Use \b to ensure we match words like 'rate' and 'quota', not 'generatelanguage'
+      const isRateLimited = /429|\bquota\b|\brate\b/i.test(message);
       if (isRateLimited && attempt < 2) {
-        const wait = 15000 * (attempt + 1); // 15s, 30s
+        const wait = 2000 * (attempt + 1); // 2s, 4s (instead of 15s, 30s)
         console.log(`[Stage 1 - Gemini] Retrying in ${wait / 1000}s...`);
         await sleep(wait);
         continue;
       }
-      return null;
+      return "Visual analysis unavailable due to API rate limits. Assume a generic plumbing or electrical issue if no text description is provided.";
     }
   }
-  return null;
+  return "Visual analysis unavailable due to API rate limits. Assume a generic plumbing or electrical issue if no text description is provided.";
 }

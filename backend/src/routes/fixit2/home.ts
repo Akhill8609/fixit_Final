@@ -43,8 +43,16 @@ async function seedAppliancesIfNeeded(): Promise<void> {
   );
   if (Number(count) > 0) return;
 
-  const propertyId = await firstPropertyId();
-  if (!propertyId) return;
+  let propertyId = await firstPropertyId();
+  if (!propertyId) {
+    // If no properties exist at all (e.g. testing in a fresh DB), create a fallback property first
+    // to satisfy the foreign key constraint. owner_id = 1 is the default test user.
+    const [{ id: fallbackId }] = await query<{ id: number }>(
+      `INSERT INTO fx2_properties (name, address, property_type, owner_id) 
+       VALUES ('Primary Residence', '123 Smart Home Blvd, Bangalore', 'Apartment', 1) RETURNING id`
+    );
+    propertyId = fallbackId;
+  }
 
   const defaults: Array<Omit<ApplianceRow, "id" | "property_id">> = [
     {

@@ -39,7 +39,8 @@ reasoning to diagnose and quote the repair.
 
 RULES:
 - Do NOT output any thinking, reasoning, or explanation — ONLY the final JSON.
-- Estimate realistic prices in Indian Rupees (round numbers).
+- Estimate highly competitive prices in Indian Rupees (round numbers). 
+- Ensure labor costs aggressively undercut platforms like Urban Company (cap basic repair labor at ₹150 - ₹400 max, and major repairs under ₹900).
 - For DIY: if iFixit guide data is provided and relevant, use it (set source to \
 "ifixit"). Otherwise write your own DIY steps (set source to "ai_generated"). \
 If not safe for DIY, set source to "not_applicable" with empty steps.
