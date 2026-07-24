@@ -130,7 +130,7 @@ export default function HomeHealth() {
 
   return (
     <SidebarLayout>
-      <div className="flex flex-col gap-8 max-w-6xl">
+      <div className="flex flex-col gap-8 max-w-6xl mx-auto">
         
         {/* Page Header */}
         <div className="text-center py-6 border-b border-border/40 max-w-xl mx-auto flex flex-col gap-2">
@@ -141,118 +141,20 @@ export default function HomeHealth() {
           </p>
         </div>
 
-        {/* Water Leak Alarm banner */}
-        {hasLeak && (
-          <div className="bg-red-600 text-background p-6 flex items-start gap-4 border-2 border-red-300 animate-pulse">
-            <AlertTriangle className="w-6 h-6 shrink-0 mt-0.5" />
-            <div>
-              <h4 className="font-bold text-[11px] uppercase tracking-[0.2em]">Emergency: Water Leak Detected</h4>
-              <p className="text-[10px] font-semibold mt-1 opacity-90 leading-relaxed">
-                Smart valve sensor detected abnormal moisture near the washing machine outlet. 
-                Please shut off the primary mains inlet immediately to minimize damage.
-              </p>
-              <a
-                href="/client/booking"
-                className="mt-3 inline-block bg-card text-red-600 font-bold text-[10px] uppercase tracking-wider py-2.5 px-6 hover:bg-muted transition"
-              >
-                Dispatch Emergency Plumber
-              </a>
-            </div>
-          </div>
-        )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Health Gauge & Telemetry Values */}
-          <div className="lg:col-span-4 flex flex-col gap-6">
+
+        <div className="flex flex-col items-center justify-center w-full">
+          <div className="w-full max-w-4xl flex flex-col gap-6">
             
-            {/* Health Score Card */}
-            <div className="bg-card border border-border/60 p-6 flex flex-col items-center text-center gap-4">
-              <h3 className="font-luxury text-[11px] font-black tracking-widest self-start border-b border-border/40 pb-3 w-full">{t('home_health.safety_score')}</h3>
-              
-              <div className="relative w-32 h-32 flex items-center justify-center mt-2">
-                <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
-                  <path className="text-muted" strokeWidth="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                  <path className="text-foreground" strokeDasharray={`${avgHealth}, 100`} strokeWidth="3" strokeLinecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                </svg>
-                <div className="absolute text-center">
-                  <span className="text-3xl font-serif font-black">{avgHealth}</span>
-                  <span className="text-[8px] text-muted-foreground block font-bold uppercase tracking-wider mt-0.5">{t('home_health.safety_index')}</span>
-                </div>
-              </div>
-              <p className="text-[10px] text-muted-foreground font-semibold leading-relaxed px-2">
-                Averaged from {appliances.length} active household appliances and IoT valve diagnostics.
-              </p>
-            </div>
-
-            {/* Smart Sensors Panel */}
-            <div className="bg-card border border-border/60 p-6 flex flex-col gap-4">
-              <h3 className="font-luxury text-[11px] font-black tracking-widest border-b border-border/40 pb-3">{t('home_health.smart_iot')}</h3>
-              
-              <div className="flex flex-col gap-3">
-                {sensors.map((s, idx) => (
-                  <div key={idx} className="p-3 bg-muted border border-border/60 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      {s.device_type === 'water_flow' && <Droplet className="w-4 h-4 text-foreground" />}
-                      {s.device_type === 'energy_monitor' && <Zap className="w-4 h-4 text-foreground" />}
-                      {s.device_type === 'leak_detector' && <Smartphone className="w-4 h-4 text-foreground" />}
-                      <span className="text-xs font-bold capitalize">{s.device_type.replace('_', ' ')}</span>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-xs font-black">
-                        {s.device_type === 'water_flow' && `${s.current_value} L/min`}
-                        {s.device_type === 'energy_monitor' && `${s.current_value} kW`}
-                        {s.device_type === 'leak_detector' && (s.current_value === 0 ? 'Optimal' : 'Leak!')}
-                      </p>
-                      <p className="text-[8px] text-muted-foreground uppercase font-bold tracking-wider mt-0.5">
-                        {s.status}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-          </div>
-
-          {/* Telemetry charts and Inventory list */}
-          <div className="lg:col-span-8 flex flex-col gap-6">
-            
-            {/* Live Chart Display */}
-            {chartData.length > 0 && (
-              <div className="bg-card border border-border/60 p-6 flex flex-col gap-4">
-                <h3 className="font-luxury text-[11px] font-black tracking-widest border-b border-border/40 pb-3">{t('home_health.telemetry')}</h3>
-                
-                <div className="h-44 w-full">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData}>
-                      <XAxis dataKey="time" stroke="var(--color-muted-foreground)" fontSize={9} />
-                      <YAxis stroke="var(--color-muted-foreground)" fontSize={9} />
-                      <Tooltip />
-                      <Line type="monotone" dataKey="power" name="Power (kW)" stroke="var(--color-primary)" strokeWidth={2} dot={false} />
-                      <Line type="monotone" dataKey="water" name="Water (L/min)" stroke="var(--color-accent)" strokeWidth={2} dot={false} />
-                    </LineChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-            )}
-
             {/* Appliance inventory card */}
             <div className="bg-card border border-border/60 p-6 flex flex-col gap-4">
               <div className="flex justify-between items-center border-b border-border/40 pb-3">
                 <h3 className="font-luxury text-[11px] font-black tracking-widest">{t('home_health.inventory')}</h3>
-                <button
-                  type="button"
-                  onClick={() => setShowAddForm(!showAddForm)}
-                  className="bg-foreground text-background font-bold px-5 py-2 rounded-none hover:bg-foreground/90 transition text-[10px] uppercase tracking-wider flex items-center gap-1"
-                >
-                  <Plus className="w-3 h-3" /> {t('home_health.add')}
-                </button>
               </div>
 
               {/* Add Appliance form */}
               {showAddForm && (
-                <form onSubmit={handleAddAppliance} className="p-5 bg-muted border border-border/60 flex flex-col gap-4">
+                <form onSubmit={handleAddAppliance} className="p-5 bg-muted border border-border/60 flex flex-col gap-4 mb-2">
                   <h4 className="font-bold text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Register Appliance</h4>
                   
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-semibold">
@@ -284,7 +186,7 @@ export default function HomeHealth() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-semibold">
                     <div className="flex flex-col gap-1">
-                      <label className="text-[9px] text-muted-foreground uppercase tracking-wider font-bold">Purchase Date</label>
+                      <label className="text-[9px] text-muted-foreground uppercase tracking-wider font-bold">Warranty Start Date</label>
                       <input 
                         type="date" 
                         value={purchaseDate} 
@@ -293,7 +195,7 @@ export default function HomeHealth() {
                       />
                     </div>
                     <div className="flex flex-col gap-1">
-                      <label className="text-[9px] text-muted-foreground uppercase tracking-wider font-bold">Warranty Expiry</label>
+                      <label className="text-[9px] text-muted-foreground uppercase tracking-wider font-bold">Warranty End Date</label>
                       <input 
                         type="date" 
                         value={warrantyExpiry} 
@@ -303,12 +205,21 @@ export default function HomeHealth() {
                     </div>
                   </div>
 
-                  <button
-                    type="submit"
-                    className="bg-foreground text-background font-bold py-3 px-6 hover:bg-foreground/90 transition text-[10px] uppercase tracking-[0.2em] self-end mt-2"
-                  >
-                    Confirm Registration
-                  </button>
+                  <div className="flex justify-between items-center mt-2">
+                    <button
+                      type="button"
+                      onClick={() => setShowAddForm(false)}
+                      className="text-muted-foreground font-bold text-[10px] uppercase tracking-wider hover:text-foreground"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      className="bg-foreground text-background font-bold py-3 px-6 hover:bg-foreground/90 transition text-[10px] uppercase tracking-[0.2em]"
+                    >
+                      Confirm Registration
+                    </button>
+                  </div>
                 </form>
               )}
 
@@ -325,7 +236,7 @@ export default function HomeHealth() {
                           </span>
                         </div>
                         <p className="text-[10px] text-muted-foreground font-semibold flex items-center gap-1 mt-1">
-                          <Clock className="w-3 h-3" /> Purchase: {a.purchase_date || 'N/A'} · Warranty: {a.warranty_expiry || 'N/A'}
+                          <Clock className="w-3 h-3" /> Warranty Start: {a.purchase_date || 'N/A'} · Warranty End: {a.warranty_expiry || 'N/A'}
                         </p>
                       </div>
 
@@ -346,17 +257,27 @@ export default function HomeHealth() {
                   ))}
                 </div>
               ) : (
-                <div className="text-center p-8 text-muted-foreground border border-dashed border-border/60 flex flex-col items-center">
+                <div className="text-center p-8 text-muted-foreground border border-dashed border-border/60 flex flex-col items-center mb-2">
                   <FileSpreadsheet className="w-8 h-8 mb-2 opacity-30" />
                   <p className="font-bold text-xs uppercase tracking-wider">No registered appliances</p>
-                  <p className="text-[10px] mt-0.5">Click Add to begin tracking appliance warranties and telemetry health.</p>
+                  <p className="text-[10px] mt-0.5">Click Add Appliance to begin tracking appliance warranties and telemetry health.</p>
+                </div>
+              )}
+
+              {!showAddForm && (
+                <div className="flex justify-end mt-2 pt-2 border-t border-border/40">
+                  <button
+                    type="button"
+                    onClick={() => setShowAddForm(true)}
+                    className="bg-foreground text-background font-bold px-5 py-3 rounded-none hover:bg-foreground/90 transition text-[10px] uppercase tracking-wider flex items-center gap-2"
+                  >
+                    <Plus className="w-3 h-3" /> Add Appliance
+                  </button>
                 </div>
               )}
 
             </div>
-
           </div>
-
         </div>
 
       </div>

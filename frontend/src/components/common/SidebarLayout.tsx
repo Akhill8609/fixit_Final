@@ -29,8 +29,8 @@ export default function SidebarLayout({ children }: Readonly<SidebarLayoutProps>
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false)
   const [notificationsOpen, setNotificationsOpen] = useState(false)
   const [notifications, setNotifications] = useState([
-    { id: 1, title: '🛠️ Booking Confirmed', message: 'Technician Rajesh will arrive at 10:00 AM.' },
-    { id: 2, title: '💡 Smart Sensor Warning', message: 'Energy overload threshold warnings flagged.' }
+    { id: 1, title: `🛠️ ${t('notifications.booking_confirmed', 'Booking Confirmed')}`, message: t('notifications.booking_msg', 'Technician Rajesh will arrive at 10:00 AM.') },
+    { id: 2, title: `💡 ${t('notifications.sensor_warning', 'Smart Sensor Warning')}`, message: t('notifications.sensor_msg', 'Energy overload threshold warnings flagged.') }
   ])
   const [languageDropdownOpen, setLanguageDropdownOpen] = useState(false)
   const [showLocationSelect, setShowLocationSelect] = useState(false)
@@ -231,13 +231,27 @@ export default function SidebarLayout({ children }: Readonly<SidebarLayoutProps>
                     >
                       <h3 className="font-bold text-xs mb-3 uppercase tracking-wider">Notifications</h3>
                       <div className="flex flex-col gap-2 max-h-60 overflow-y-auto text-xs font-semibold text-muted-foreground">
-                        {notifications.map(notif => (
-                          <div key={notif.id} className="p-2 bg-muted/40 border border-border rounded-lg">
-                            <p className="text-foreground">{notif.title}</p>
-                            <p className="text-[10px] mt-0.5">{notif.message}</p>
-                          </div>
-                        ))}
+                        {notifications.length === 0 ? (
+                          <div className="text-center py-4 text-[10px] uppercase tracking-widest">{t('notifications.no_new', 'No new notifications')}</div>
+                        ) : (
+                          notifications.map(notif => (
+                            <div key={notif.id} className="p-2 bg-muted/40 border border-border rounded-lg">
+                              <p className="text-foreground">{notif.title}</p>
+                              <p className="text-[10px] mt-0.5">{notif.message}</p>
+                            </div>
+                          ))
+                        )}
                       </div>
+                      {notifications.length > 0 && (
+                        <div className="flex justify-end mt-3 border-t border-border pt-2">
+                          <button
+                            onClick={() => setNotifications([])}
+                            className="text-[10px] font-bold text-red-500 hover:text-red-600 uppercase tracking-wider transition"
+                          >
+                            {t('notifications.clear_all', 'Clear All')}
+                          </button>
+                        </div>
+                      )}
                     </motion.div>
                   </>
                 )}

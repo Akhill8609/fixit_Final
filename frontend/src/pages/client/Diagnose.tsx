@@ -2,14 +2,14 @@ import React, { useState, useEffect } from 'react'
 import axios from 'axios'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { 
-  Upload, 
-  Sparkles, 
-  AlertTriangle, 
-  Wrench, 
-  HelpCircle, 
-  Clock, 
-  BadgeCheck, 
+import {
+  Upload,
+  Sparkles,
+  AlertTriangle,
+  Wrench,
+  HelpCircle,
+  Clock,
+  BadgeCheck,
   ChevronRight,
   TrendingUp,
   ShieldCheck,
@@ -197,7 +197,7 @@ export default function Diagnose() {
       }))
     } catch (err: any) {
       console.error("Diagnosis error:", err)
-      const msg = err.response?.data?.detail || "AI Diagnosis service encountered an error. Please try again."
+      const msg = err.response?.data?.detail || ""
       setError(msg)
     } finally {
       setLoading(false)
@@ -248,16 +248,16 @@ export default function Diagnose() {
     finalBeforeImage = previews[0] // Use the actual uploaded image
     // For a perfect geometric match, we use the EXACT SAME image for the 'After' state.
     // The ComparisonSlider component will detect this and automatically overlay a digital AR 'Repair Simulation' effect.
-    finalAfterImage = previews[0] 
+    finalAfterImage = previews[0]
   }
 
   return (
     <SidebarLayout>
-      <div className="flex flex-col gap-8 max-w-6xl">
-        
+      <div className="flex flex-col gap-8 max-w-6xl mx-auto">
+
         {/* Page Header */}
         <div className="max-w-4xl mx-auto flex flex-col items-center justify-center h-full text-center px-4">
-          <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-primary mb-2 bg-primary/10 px-3 py-1">GROQ AI POWERED</span>
+          <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-primary mb-2 bg-primary/10 px-3 py-1">AI POWERED</span>
           <h1 className="font-luxury text-4xl md:text-5xl font-black tracking-[0.1em] text-foreground mb-4 uppercase">
             {t('diagnose.title')}
           </h1>
@@ -267,7 +267,7 @@ export default function Diagnose() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
+
           {/* ── Input Section (Form) ── */}
           <div className="lg:col-span-5 bg-card border border-border/60 p-6 rounded-none flex flex-col gap-6">
             <h3 className="font-luxury text-sm font-black tracking-widest border-b border-border/40 pb-3">{t('diagnose.input_params')}</h3>
@@ -275,18 +275,18 @@ export default function Diagnose() {
             {/* Photo Uploader */}
             <div className="flex flex-col gap-3">
               <label className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground">{t('diagnose.upload_photos')}</label>
-              
+
               {previews.length < 3 && (
                 <label className="border-2 border-dashed border-border/80 hover:border-foreground p-6 rounded-none flex flex-col items-center justify-center cursor-pointer transition bg-muted">
                   <Upload className="w-6 h-6 text-foreground/50 mb-2" />
                   <span className="text-xs font-bold text-foreground uppercase tracking-wider">{t('diagnose.select_files')}</span>
                   <span className="text-[9px] text-muted-foreground mt-0.5 font-semibold">JPEG, PNG, WebP up to 5MB</span>
-                  <input 
-                    type="file" 
-                    accept="image/jpeg,image/png,image/webp" 
-                    multiple 
-                    onChange={handleFilesChange} 
-                    className="hidden" 
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    multiple
+                    onChange={handleFilesChange}
+                    className="hidden"
                   />
                 </label>
               )}
@@ -296,7 +296,7 @@ export default function Diagnose() {
                 <div className="grid grid-cols-3 gap-2 mt-1">
                   {previews.map((url, idx) => (
                     <div key={idx} className="relative aspect-square border border-border overflow-hidden group">
-                      <img src={url} alt={`Upload ${idx+1}`} className="w-full h-full object-cover" />
+                      <img src={url} alt={`Upload ${idx + 1}`} className="w-full h-full object-cover" />
                       <button
                         type="button"
                         onClick={() => removeFile(idx)}
@@ -351,7 +351,7 @@ export default function Diagnose() {
                   <RotateCcw className="w-4 h-4" />
                 </button>
               )}
-              
+
               <button
                 type="button"
                 onClick={handleSubmit}
@@ -391,14 +391,14 @@ export default function Diagnose() {
             {/* Results Rendering */}
             {result && (
               <div className="flex flex-col gap-6">
-                
+
                 {/* Header Stats */}
                 <div className="border-b border-border/40 pb-5 flex flex-wrap gap-4 justify-between items-center">
                   <div>
                     <span className="text-[9px] uppercase font-bold text-muted-foreground tracking-widest">{result.category}</span>
                     <h2 className="font-luxury text-xl font-extrabold tracking-tight mt-0.5">{result.issue}</h2>
                   </div>
-                  
+
                   {/* Gauge Confidence */}
                   <div className="flex items-center gap-3">
                     <div className="relative w-12 h-12 flex items-center justify-center">
@@ -505,7 +505,7 @@ export default function Diagnose() {
                 {/* ── Interactive Groq AI Assistant Chat ── */}
                 <div className="border-t border-border/40 pt-6 flex flex-col gap-4">
                   <h4 className="font-luxury text-xs font-black tracking-widest uppercase flex items-center gap-2">
-                    <MessageSquare className="w-4 h-4" /> Ask Groq AI Repair Assistant
+                    <MessageSquare className="w-4 h-4" /> Ask AI Repair Assistant
                   </h4>
 
                   {chatMessages.length > 0 && (
@@ -513,11 +513,10 @@ export default function Diagnose() {
                       {chatMessages.map((m, idx) => (
                         <div
                           key={idx}
-                          className={`p-3 text-xs leading-relaxed ${
-                            m.role === 'user'
-                              ? 'bg-foreground text-background self-end max-w-[80%]'
-                              : 'bg-card border border-border/60 text-foreground self-start max-w-[90%]'
-                          }`}
+                          className={`p-3 text-xs leading-relaxed ${m.role === 'user'
+                            ? 'bg-foreground text-background self-end max-w-[80%]'
+                            : 'bg-card border border-border/60 text-foreground self-start max-w-[90%]'
+                            }`}
                         >
                           <p className="font-semibold whitespace-pre-line">{m.content}</p>
                         </div>

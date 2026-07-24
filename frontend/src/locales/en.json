@@ -10,7 +10,8 @@
     "pro_console": "Pro Console",
     "my_profile": "My Profile",
     "language": "Language",
-    "available_jobs": "Available Jobs"
+    "available_jobs": "Available Jobs",
+    "installations": "Installations"
   },
   "home": {
     "detecting": "Detecting...",
@@ -93,7 +94,7 @@
     "primary_home": "PRIMARY HOME"
   },
   "home_health": {
-    "subtitle": "Track appliance warranties, predict defects, and configure water leak detectors.",
+    "subtitle": "Track appliance warranties.",
     "safety_score": "HOME SAFETY SCORE",
     "safety_index": "SAFETY INDEX",
     "score_desc": "Averaged from 3 active household appliances and IoT valve diagnostics.",

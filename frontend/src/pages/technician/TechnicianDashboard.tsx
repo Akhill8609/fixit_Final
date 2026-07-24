@@ -54,15 +54,15 @@ export default function TechnicianDashboard() {
       rating: 5.0,
       comment: "Marked complete by pro dashboard trigger."
     })
-    .then(() => fetchBookings())
-    .catch(err => console.error(err))
+      .then(() => fetchBookings())
+      .catch(err => console.error(err))
   }
 
   const activeJobs = bookings.filter(b => b.status !== 'completed' && b.status !== 'cancelled')
 
   return (
     <SidebarLayout>
-      <div className="flex flex-col gap-8 max-w-6xl">
+      <div className="flex flex-col gap-8 max-w-6xl mx-auto">
 
         {/* Page Header */}
         <div className="text-center py-6 border-b border-border/40 max-w-xl mx-auto flex flex-col gap-2">
@@ -101,35 +101,35 @@ export default function TechnicianDashboard() {
 
             {/* Toggle Button */}
             <div className="flex justify-center mt-2">
-              <button 
+              <button
                 onClick={() => setShowChart(!showChart)}
                 className="px-6 py-2 text-[10px] font-bold uppercase tracking-widest border border-border/60 text-muted-foreground hover:bg-foreground hover:text-background transition-colors"
               >
-                {showChart ? 'Hide Chart' : t('tech.dashboard.show_more')}
+                {showChart ? t('tech.dashboard.hide_chart', 'Hide Chart') : t('tech.dashboard.show_more', 'Show More')}
               </button>
             </div>
 
             {/* Monthly Earnings Chart */}
             {showChart && (
               <div className="mt-4 border-t border-border/40 pt-6">
-                <h3 className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-6 text-center">Monthly Earnings (This Year)</h3>
+                <h3 className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-6 text-center">{t('tech.dashboard.monthly_earnings_this_year', 'Monthly Earnings (This Year)')}</h3>
                 <div className="h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={monthlyEarnings} margin={{ top: 20, right: 10, left: -20, bottom: 0 }}>
                       <XAxis dataKey="month" stroke="var(--color-muted-foreground)" fontSize={10} tickLine={false} axisLine={false} />
                       <YAxis stroke="var(--color-muted-foreground)" fontSize={10} tickLine={false} axisLine={false} tickFormatter={(value) => `₹${value / 1000}k`} />
-                      <Bar 
-                        dataKey="income" 
-                        fill="var(--color-primary)" 
-                        radius={[4, 4, 0, 0]} 
+                      <Bar
+                        dataKey="income"
+                        fill="var(--color-primary)"
+                        radius={[4, 4, 0, 0]}
                         barSize={40}
-                        label={{ 
-                          position: 'top', 
-                          fill: 'var(--color-foreground)', 
-                          fontSize: 14, 
-                          fontWeight: 'bold', 
-                          formatter: (value: number) => `₹${value / 1000}k` 
-                        }} 
+                        label={{
+                          position: 'top',
+                          fill: 'var(--color-foreground)',
+                          fontSize: 14,
+                          fontWeight: 'bold',
+                          formatter: (value: number) => `₹${value / 1000}k`
+                        }}
                       />
                     </BarChart>
                   </ResponsiveContainer>
@@ -160,16 +160,16 @@ export default function TechnicianDashboard() {
                   <div key={b.id} className="p-4 bg-muted border border-border/60 flex flex-col sm:flex-row justify-between sm:items-center gap-4 hover:border-foreground/30 transition">
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h4 className="font-bold text-xs uppercase tracking-wider capitalize">{b.category} Repair #{b.id}</h4>
+                        <h4 className="font-bold text-xs uppercase tracking-wider capitalize">{t(`category.${b.category}`, b.category)} {t('tech.dashboard.repair', 'Repair')} #{b.id}</h4>
                         <span className="text-[8px] bg-foreground text-background font-bold px-2 py-0.5 uppercase tracking-wider">
                           {b.status}
                         </span>
                       </div>
                       <p className="text-[10px] text-muted-foreground font-medium mt-1 leading-normal max-w-md">
-                        Details: {b.issue || "No description provided."}
+                        {t('tech.dashboard.details', 'Details:')} {b.issue || t('tech.dashboard.no_desc', 'No description provided.')}
                       </p>
                       <p className="text-[10px] text-muted-foreground font-bold flex items-center gap-1 mt-1.5">
-                        <Clock className="w-3 h-3" /> Scheduled: {b.scheduled_time}
+                        <Clock className="w-3 h-3" /> {t('tech.dashboard.scheduled', 'Scheduled:')} {b.scheduled_time}
                       </p>
                     </div>
 
@@ -178,7 +178,7 @@ export default function TechnicianDashboard() {
                         onClick={() => handleUpdateStatus(b.id, 'completed')}
                         className="bg-foreground text-background font-bold text-[10px] uppercase tracking-wider py-2.5 px-5 hover:bg-foreground/90 transition"
                       >
-                        Complete Fix
+                        {t('tech.dashboard.complete_fix', 'Complete Fix')}
                       </button>
                     </div>
                   </div>

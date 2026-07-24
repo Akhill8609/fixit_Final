@@ -313,7 +313,7 @@ export default function Booking() {
 
   return (
     <SidebarLayout>
-      <div className="flex flex-col gap-8 max-w-6xl">
+      <div className="flex flex-col gap-8 max-w-6xl mx-auto">
         
         {/* Luxury Page Header */}
         <div className="text-center py-6 border-b border-border/40 max-w-xl mx-auto flex flex-col gap-2">

@@ -26,7 +26,7 @@ export default function Settings() {
   
   // Profile state
   const [name, setName] = useState(user?.displayName || '')
-  const [phone, setPhone] = useState(user?.phone || '')
+  const [phone, setPhone] = useState(user?.phone || '+91 9234861759')
   const [email, setEmail] = useState(user?.email || '')
   
   // Notification states
@@ -50,7 +50,7 @@ export default function Settings() {
 
   return (
     <SidebarLayout>
-      <div className="flex flex-col gap-8 max-w-5xl">
+      <div className="flex flex-col gap-8 max-w-5xl mx-auto">
         
         {/* Page Header */}
         <div className="text-center py-6 border-b border-border/40 max-w-xl mx-auto flex flex-col gap-2">

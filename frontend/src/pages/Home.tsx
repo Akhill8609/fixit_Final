@@ -181,7 +181,7 @@ export default function Home() {
           playsInline
           className="absolute inset-0 w-full h-full object-cover z-0 opacity-70"
         >
-          <source src="/Home_service_professionals_in_mo…_202607212149.mp4" type="video/mp4" />
+          <source src="/videos/Final Video.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-black/25 z-0" />
 

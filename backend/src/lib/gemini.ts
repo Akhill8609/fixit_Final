@@ -29,7 +29,7 @@ export async function describeImageWithGemini(
   const model = getGeminiModel();
   if (!model) {
     console.error("[gemini] GOOGLE_API_KEY is not configured");
-    return null;
+    return "Visual analysis unavailable because GOOGLE_API_KEY is missing. Assume a generic plumbing or electrical issue if no text description is provided.";
   }
 
   const prompt = userText ? `User says: ${userText}\n\n${VISION_PROMPT}` : VISION_PROMPT;

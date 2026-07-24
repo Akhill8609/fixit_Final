@@ -40,7 +40,7 @@ const newTranslations = {
       primary_home: "PRIMARY HOME"
     },
     home_health: {
-      subtitle: "Track appliance warranties, predict defects, and configure water leak detectors.",
+      subtitle: "Track appliance warranties.",
       safety_score: "HOME SAFETY SCORE",
       safety_index: "SAFETY INDEX",
       score_desc: "Averaged from 3 active household appliances and IoT valve diagnostics.",

@@ -39,7 +39,7 @@ export const DEFAULT_USER: UserProfile = {
   role: 'user',
   phone: '+91 98765 43210',
   properties: [
-    { id: '1', name: 'Primary Residence', address: 'Indiranagar, Bangalore, KA', type: 'Apartment' }
+    { id: '1', name: 'Primary Residence', address: 'AeroCity Mohali Punjab', type: 'Apartment' }
   ]
 }
 
