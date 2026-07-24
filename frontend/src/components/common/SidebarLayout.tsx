@@ -83,11 +83,10 @@ export default function SidebarLayout({ children }: Readonly<SidebarLayoutProps>
     }
   }, [])
 
-  // Dynamic Navigation based on Role
   const getNavItems = () => {
-    const role = user?.role || 'user'
+    const isTechnicianRoute = location.pathname.startsWith('/technician')
 
-    if (role === 'technician') {
+    if (isTechnicianRoute) {
       return [
         { label: t('nav.pro_console'), path: '/technician/dashboard' },
         { label: t('nav.available_jobs'), path: '/technician/available-jobs' },

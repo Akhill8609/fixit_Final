@@ -327,15 +327,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── FOOTNOTE CITIES ── */}
-      <section className="bg-[#FAF9F6] border-t border-border/40 py-16 px-6 text-center">
-        <div className="max-w-4xl mx-auto flex flex-col gap-4">
-          <h4 className="text-[9px] uppercase font-bold tracking-[0.25em] text-black">{t('home.active_sectors')}</h4>
-          <p className="text-[10px] font-semibold text-muted-foreground leading-relaxed max-w-xl mx-auto tracking-wide">
-            {t('home.cities')}
-          </p>
-        </div>
-      </section>
 
       <Footer />
     </div>
