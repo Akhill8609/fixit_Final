@@ -7,8 +7,9 @@ import {
   Wrench,
   ArrowRight
 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import SidebarLayout from '@/components/common/SidebarLayout'
-import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts'
+import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer } from 'recharts'
 
 const API_BASE = import.meta.env.VITE_API_URL || "http://127.0.0.1:5000"
 
@@ -22,17 +23,19 @@ interface BookingItem {
 }
 
 export default function TechnicianDashboard() {
+  const { t } = useTranslation()
   const [bookings, setBookings] = useState<BookingItem[]>([])
   const [loading, setLoading] = useState(true)
+  const [showChart, setShowChart] = useState(false)
 
-  const earningsData = [
-    { day: 'Mon', income: 1200 },
-    { day: 'Tue', income: 2450 },
-    { day: 'Wed', income: 900 },
-    { day: 'Thu', income: 3100 },
-    { day: 'Fri', income: 1800 },
-    { day: 'Sat', income: 4200 },
-    { day: 'Sun', income: 2800 }
+  const monthlyEarnings = [
+    { month: 'Jan', income: 45000 },
+    { month: 'Feb', income: 52000 },
+    { month: 'Mar', income: 48000 },
+    { month: 'Apr', income: 61000 },
+    { month: 'May', income: 58000 },
+    { month: 'Jun', income: 64000 },
+    { month: 'Jul', income: 68900 }
   ]
 
   const fetchBookings = () => {
@@ -55,7 +58,6 @@ export default function TechnicianDashboard() {
     .catch(err => console.error(err))
   }
 
-  const totalEarnings = earningsData.reduce((acc, d) => acc + d.income, 0)
   const activeJobs = bookings.filter(b => b.status !== 'completed' && b.status !== 'cancelled')
 
   return (
@@ -64,48 +66,87 @@ export default function TechnicianDashboard() {
 
         {/* Page Header */}
         <div className="text-center py-6 border-b border-border/40 max-w-xl mx-auto flex flex-col gap-2">
-          <span className="text-[10px] uppercase font-bold tracking-[0.25em] text-primary">Professional Portal</span>
-          <h1 className="font-luxury text-3xl font-black text-foreground">TECHNICIAN CONSOLE</h1>
+          <span className="text-[10px] uppercase font-bold tracking-[0.25em] text-primary">{t('tech.profile.portal_title')}</span>
+          <h1 className="font-luxury text-3xl font-black text-foreground">{t('tech.dashboard.title')}</h1>
           <p className="text-xs text-muted-foreground font-semibold leading-relaxed">
-            Manage dispatch bookings, calendar scheduling, and track payout earnings.
+            {t('tech.dashboard.subtitle')}
           </p>
         </div>
 
         <div className="flex flex-col gap-6">
 
-          {/* Earnings Chart */}
-          <div className="bg-card border border-border/60 p-6 flex flex-col gap-4">
+          {/* Earnings Cards */}
+          <div className="bg-card border border-border/60 p-6 flex flex-col gap-6">
             <div className="flex justify-between items-center border-b border-border/40 pb-3">
-              <div>
-                <p className="text-[9px] uppercase font-bold text-muted-foreground tracking-[0.2em]">Weekly Earnings</p>
-                <p className="text-2xl font-serif font-black mt-1">₹{totalEarnings.toLocaleString()}</p>
-              </div>
+              <p className="text-[9px] uppercase font-bold text-muted-foreground tracking-[0.2em]">{t('tech.dashboard.weekly_earnings')}</p>
               <span className="text-[9px] bg-foreground text-background px-3 py-1.5 font-bold flex items-center gap-1 uppercase tracking-wider">
-                <TrendingUp className="w-3 h-3" /> +15.4% vs Last Week
+                <TrendingUp className="w-3 h-3" /> {t('tech.dashboard.vs_last_week')}
               </span>
             </div>
 
-            <div className="h-44 w-full mt-2">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={earningsData}>
-                  <XAxis dataKey="day" stroke="var(--color-muted-foreground)" fontSize={9} />
-                  <YAxis stroke="var(--color-muted-foreground)" fontSize={9} />
-                  <Tooltip />
-                  <Area type="monotone" dataKey="income" name="Income (₹)" stroke="var(--color-primary)" fill="var(--color-primary)" fillOpacity={0.08} strokeWidth={2} />
-                </AreaChart>
-              </ResponsiveContainer>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="flex flex-col gap-2 border border-border/60 bg-muted/30 p-6 items-center justify-center text-center">
+                <span className="text-[32px] font-black font-serif text-foreground leading-none">₹2,450</span>
+                <span className="text-xs text-muted-foreground font-semibold">{t('tech.dashboard.todays_earnings')}</span>
+              </div>
+              <div className="flex flex-col gap-2 border border-border/60 bg-muted/30 p-6 items-center justify-center text-center">
+                <span className="text-[32px] font-black font-serif text-foreground leading-none">₹16,450</span>
+                <span className="text-xs text-muted-foreground font-semibold">{t('tech.dashboard.this_weeks_earnings')}</span>
+              </div>
+              <div className="flex flex-col gap-2 border border-border/60 bg-muted/30 p-6 items-center justify-center text-center">
+                <span className="text-[32px] font-black font-serif text-foreground leading-none">₹68,900</span>
+                <span className="text-xs text-muted-foreground font-semibold">{t('tech.dashboard.this_months_earnings')}</span>
+              </div>
             </div>
+
+            {/* Toggle Button */}
+            <div className="flex justify-center mt-2">
+              <button 
+                onClick={() => setShowChart(!showChart)}
+                className="px-6 py-2 text-[10px] font-bold uppercase tracking-widest border border-border/60 text-muted-foreground hover:bg-foreground hover:text-background transition-colors"
+              >
+                {showChart ? 'Hide Chart' : t('tech.dashboard.show_more')}
+              </button>
+            </div>
+
+            {/* Monthly Earnings Chart */}
+            {showChart && (
+              <div className="mt-4 border-t border-border/40 pt-6">
+                <h3 className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-6 text-center">Monthly Earnings (This Year)</h3>
+                <div className="h-64 w-full">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={monthlyEarnings} margin={{ top: 20, right: 10, left: -20, bottom: 0 }}>
+                      <XAxis dataKey="month" stroke="var(--color-muted-foreground)" fontSize={10} tickLine={false} axisLine={false} />
+                      <YAxis stroke="var(--color-muted-foreground)" fontSize={10} tickLine={false} axisLine={false} tickFormatter={(value) => `₹${value / 1000}k`} />
+                      <Bar 
+                        dataKey="income" 
+                        fill="var(--color-primary)" 
+                        radius={[4, 4, 0, 0]} 
+                        barSize={40}
+                        label={{ 
+                          position: 'top', 
+                          fill: 'var(--color-foreground)', 
+                          fontSize: 14, 
+                          fontWeight: 'bold', 
+                          formatter: (value: number) => `₹${value / 1000}k` 
+                        }} 
+                      />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Bookings dispatcher feed */}
           <div className="bg-card border border-border/60 p-6 flex flex-col gap-4">
             <div className="flex justify-between items-center border-b border-border/40 pb-3">
-              <h3 className="font-luxury text-[11px] font-black tracking-widest">Assigned Dispatches</h3>
+              <h3 className="font-luxury text-[11px] font-black tracking-widest">{t('tech.dashboard.assigned_dispatches')}</h3>
               <Link
                 to="/technician/profile"
                 className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground hover:text-primary transition flex items-center gap-1"
               >
-                View Full Profile <ArrowRight className="w-3 h-3" />
+                {t('tech.dashboard.view_full_profile')} <ArrowRight className="w-3 h-3" />
               </Link>
             </div>
 
@@ -146,8 +187,8 @@ export default function TechnicianDashboard() {
             ) : (
               <div className="text-center p-8 text-muted-foreground border border-dashed border-border/60 flex flex-col items-center">
                 <Wrench className="w-8 h-8 mb-2 opacity-30" />
-                <p className="font-bold text-xs uppercase tracking-wider">No active service dispatches</p>
-                <p className="text-[10px] mt-0.5">New bookings assigned to you will appear here.</p>
+                <p className="font-bold text-xs uppercase tracking-wider">{t('tech.dashboard.no_active_dispatches')}</p>
+                <p className="text-[10px] mt-0.5">{t('tech.dashboard.new_bookings_desc')}</p>
               </div>
             )}
           </div>

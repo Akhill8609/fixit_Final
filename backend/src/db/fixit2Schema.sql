@@ -1,4 +1,4 @@
--- ─── FixIt-2 compat layer ───────────────────────────────────────────────
+-- --- FixIt-2 compat layer ---------------------------------------------------
 -- Backs the /api/* routes consumed by the FixIt-2 frontend (sandbox auth,
 -- properties, technician bookings, home/IoT health). Kept in its own
 -- fx2_-prefixed tables so it never collides with the core FixIt schema

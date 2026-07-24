@@ -15,7 +15,7 @@ export interface UserProfile {
   email: string
   displayName: string
   photoURL?: string
-  role: 'user' | 'technician' | 'admin'
+  role: 'user' | 'technician'
   phone?: string
   properties: UserProperty[]
 }
@@ -25,7 +25,7 @@ interface AuthState {
   loading: boolean
   error: string | null
   setUser: (user: UserProfile | null) => void
-  loginMock: (role?: 'user' | 'technician' | 'admin') => Promise<void>
+  loginMock: (role?: 'user' | 'technician') => Promise<void>
   logout: () => Promise<void>
   addProperty: (name: string, address: string, type: 'Apartment' | 'House' | 'Office') => Promise<void>
   deleteProperty: (propertyId: string) => Promise<void>
@@ -49,8 +49,6 @@ let initialUser: UserProfile = DEFAULT_USER
 try {
   if (cachedUserStr) {
     initialUser = JSON.parse(cachedUserStr)
-    // Force reset role to 'user' if they got stuck in technician mode accidentally
-    initialUser.role = 'user'
     
     // Ensure properties are reset if they were wiped by the technician mode
     if (!initialUser.properties || initialUser.properties.length === 0) {
@@ -79,8 +77,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     try {
       const mockDetails = {
         user: { email: 'tanmay@fixit.com', displayName: 'Tanmay Kumar', role: 'user' },
-        technician: { email: 'technician@fixit.com', displayName: 'Ramesh Kumar', role: 'technician' },
-        admin: { email: 'admin@fixit.com', displayName: 'FixIt Admin', role: 'admin' }
+        technician: { email: 'technician@fixit.com', displayName: 'Ramesh Kumar', role: 'technician' }
       }
       
       const { email, displayName } = mockDetails[role]
@@ -99,7 +96,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         email: dbUser.email,
         displayName: dbUser.display_name,
         photoURL: dbUser.photo_url,
-        role: dbUser.role as 'user' | 'technician' | 'admin',
+        role: dbUser.role as 'user' | 'technician',
         phone: dbUser.phone || '',
         properties: (dbUser.properties || []).map((p: any) => ({
           id: String(p.id),
@@ -193,7 +190,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         email: dbUser.email,
         displayName: dbUser.display_name,
         photoURL: dbUser.photo_url,
-        role: dbUser.role as 'user' | 'technician' | 'admin',
+        role: dbUser.role as 'user' | 'technician',
         phone: dbUser.phone || '',
         properties: (dbUser.properties || []).map((p: any) => ({
           id: String(p.id),

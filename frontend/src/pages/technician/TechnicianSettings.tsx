@@ -37,10 +37,10 @@ export default function TechnicianSettings() {
 
         {/* Page Header */}
         <div className="text-center py-6 border-b border-border/40 max-w-xl mx-auto flex flex-col gap-2">
-          <span className="text-[10px] uppercase font-bold tracking-[0.25em] text-primary">Configuration</span>
-          <h1 className="font-luxury text-3xl font-black text-foreground">TECHNICIAN SETTINGS</h1>
+          <span className="text-[10px] uppercase font-bold tracking-[0.25em] text-primary">{t('tech.settings.configuration')}</span>
+          <h1 className="font-luxury text-3xl font-black text-foreground">{t('tech.settings.title')}</h1>
           <p className="text-xs text-muted-foreground font-semibold leading-relaxed">
-            Manage availability, dispatch notifications, and account details.
+            {t('tech.settings.subtitle')}
           </p>
         </div>
 
@@ -51,7 +51,7 @@ export default function TechnicianSettings() {
             {/* Availability */}
             <div className="bg-card border border-border/60 p-6 flex flex-col gap-5">
               <h3 className="font-luxury text-[11px] font-black tracking-widest flex items-center gap-2 border-b border-border/40 pb-3 uppercase">
-                <CalendarCheck className="w-4 h-4" /> Availability
+                <CalendarCheck className="w-4 h-4" /> {t('tech.settings.availability')}
               </h3>
 
               <label className="flex items-center gap-3 cursor-pointer">
@@ -62,14 +62,14 @@ export default function TechnicianSettings() {
                   className="w-4 h-4 accent-primary cursor-pointer"
                 />
                 <div>
-                  <p className="font-bold text-xs">Currently Accepting Jobs</p>
-                  <p className="text-[10px] text-muted-foreground mt-0.5">Toggle off to pause new dispatch assignments.</p>
+                  <p className="font-bold text-xs">{t('tech.settings.accepting_jobs')}</p>
+                  <p className="text-[10px] text-muted-foreground mt-0.5">{t('tech.settings.accepting_jobs_desc')}</p>
                 </div>
               </label>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-semibold border-t border-border/40 pt-4">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[9px] text-muted-foreground uppercase tracking-wider font-bold">Working Hours Start</label>
+                  <label className="text-[9px] text-muted-foreground uppercase tracking-wider font-bold">{t('tech.settings.working_hours_start')}</label>
                   <input
                     type="time"
                     value={startHour}
@@ -78,7 +78,7 @@ export default function TechnicianSettings() {
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[9px] text-muted-foreground uppercase tracking-wider font-bold">Working Hours End</label>
+                  <label className="text-[9px] text-muted-foreground uppercase tracking-wider font-bold">{t('tech.settings.working_hours_end')}</label>
                   <input
                     type="time"
                     value={endHour}
@@ -89,19 +89,19 @@ export default function TechnicianSettings() {
               </div>
 
               <button className="bg-foreground text-background font-bold py-3 px-6 hover:bg-foreground/90 transition text-[10px] uppercase tracking-[0.2em] self-start">
-                SAVE AVAILABILITY
+                {t('tech.settings.save_availability')}
               </button>
             </div>
 
             {/* Profile Details */}
             <div className="bg-card border border-border/60 p-6 flex flex-col gap-5">
               <h3 className="font-luxury text-[11px] font-black tracking-widest flex items-center gap-2 border-b border-border/40 pb-3 uppercase">
-                <User className="w-4 h-4" /> Profile Details
+                <User className="w-4 h-4" /> {t('tech.settings.profile_details')}
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-semibold">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[9px] text-muted-foreground uppercase tracking-wider font-bold">Display Name</label>
+                  <label className="text-[9px] text-muted-foreground uppercase tracking-wider font-bold">{t('tech.settings.display_name')}</label>
                   <input
                     type="text"
                     value={name}
@@ -110,7 +110,7 @@ export default function TechnicianSettings() {
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[9px] text-muted-foreground uppercase tracking-wider font-bold">Contact Phone</label>
+                  <label className="text-[9px] text-muted-foreground uppercase tracking-wider font-bold">{t('tech.settings.contact_phone')}</label>
                   <input
                     type="text"
                     value={phone}
@@ -119,7 +119,7 @@ export default function TechnicianSettings() {
                   />
                 </div>
                 <div className="flex flex-col gap-1.5 sm:col-span-2">
-                  <label className="text-[9px] text-muted-foreground uppercase tracking-wider font-bold">Email Address</label>
+                  <label className="text-[9px] text-muted-foreground uppercase tracking-wider font-bold">{t('tech.settings.email_address')}</label>
                   <input
                     type="email"
                     value={email}
@@ -130,14 +130,14 @@ export default function TechnicianSettings() {
               </div>
 
               <button className="bg-foreground text-background font-bold py-3 px-6 hover:bg-foreground/90 transition text-[10px] uppercase tracking-[0.2em] self-start">
-                SAVE MODIFICATIONS
+                {t('tech.settings.save_modifications')}
               </button>
             </div>
 
             {/* Notification Rules */}
             <div className="bg-card border border-border/60 p-6 flex flex-col gap-5">
               <h3 className="font-luxury text-[11px] font-black tracking-widest flex items-center gap-2 border-b border-border/40 pb-3 uppercase">
-                <Bell className="w-4 h-4" /> Notification Rules
+                <Bell className="w-4 h-4" /> {t('tech.settings.notification_rules')}
               </h3>
 
               <div className="flex flex-col gap-3.5 text-xs font-semibold">
@@ -149,8 +149,8 @@ export default function TechnicianSettings() {
                     className="w-4 h-4 accent-primary cursor-pointer"
                   />
                   <div>
-                    <p className="font-bold">New Job Assigned</p>
-                    <p className="text-[10px] text-muted-foreground mt-0.5">Alert me immediately when a booking is dispatched to me.</p>
+                    <p className="font-bold">{t('tech.settings.new_job')}</p>
+                    <p className="text-[10px] text-muted-foreground mt-0.5">{t('tech.settings.new_job_desc')}</p>
                   </div>
                 </label>
 
@@ -162,8 +162,8 @@ export default function TechnicianSettings() {
                     className="w-4 h-4 accent-primary cursor-pointer"
                   />
                   <div>
-                    <p className="font-bold">Booking Cancelled by Client</p>
-                    <p className="text-[10px] text-muted-foreground mt-0.5">Notify me if a client cancels a scheduled dispatch.</p>
+                    <p className="font-bold">{t('tech.settings.cancel_job')}</p>
+                    <p className="text-[10px] text-muted-foreground mt-0.5">{t('tech.settings.cancel_job_desc')}</p>
                   </div>
                 </label>
 
@@ -175,8 +175,8 @@ export default function TechnicianSettings() {
                     className="w-4 h-4 accent-primary cursor-pointer"
                   />
                   <div>
-                    <p className="font-bold">Weekly Payout Summary</p>
-                    <p className="text-[10px] text-muted-foreground mt-0.5">Send a weekly breakdown of completed jobs and earnings.</p>
+                    <p className="font-bold">{t('tech.settings.weekly_payout')}</p>
+                    <p className="text-[10px] text-muted-foreground mt-0.5">{t('tech.settings.weekly_payout_desc')}</p>
                   </div>
                 </label>
               </div>

@@ -163,6 +163,7 @@ export default function Home() {
         <nav className="border-t border-border/30 bg-[#FAF9F6]">
           <div className="max-w-4xl mx-auto px-6 py-2.5 flex justify-center gap-8 md:gap-12 text-[10px] font-bold tracking-[0.2em] uppercase text-black">
             <Link to="/client/diagnose" className="hover:text-primary transition">{t('nav.ai_diagnosis', 'AI Diagnostics')}</Link>
+            <Link to="/client/installations" className="hover:text-primary transition">{t('nav.installations', 'Installations')}</Link>
             <Link to="/client/booking" className="hover:text-primary transition">{t('nav.book_pro', 'Book Services')}</Link>
             <Link to="/client/home-health" className="hover:text-primary transition">{t('nav.home_health', 'Home Health')}</Link>
             <Link to="/client/settings" className="hover:text-primary transition">{t('nav.settings', 'Subscribe')}</Link>

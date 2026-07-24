@@ -28,12 +28,30 @@ export default function SidebarLayout({ children }: Readonly<SidebarLayoutProps>
   const { t, i18n } = useTranslation()
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false)
   const [notificationsOpen, setNotificationsOpen] = useState(false)
+  const [notifications, setNotifications] = useState([
+    { id: 1, title: '🛠️ Booking Confirmed', message: 'Technician Rajesh will arrive at 10:00 AM.' },
+    { id: 2, title: '💡 Smart Sensor Warning', message: 'Energy overload threshold warnings flagged.' }
+  ])
   const [languageDropdownOpen, setLanguageDropdownOpen] = useState(false)
   const [showLocationSelect, setShowLocationSelect] = useState(false)
   const [detectedLocation, setDetectedLocation] = useState('Detecting...')
   const [locationLoading, setLocationLoading] = useState(true)
   const navigate = useNavigate()
   const location = useLocation()
+
+  useEffect(() => {
+    const handleNewNotification = (e: any) => {
+      const detail = e.detail;
+      setNotifications(prev => [{
+        id: Date.now(),
+        title: detail.title,
+        message: detail.message
+      }, ...prev]);
+      setNotificationsOpen(true);
+    };
+    window.addEventListener('addNotification', handleNewNotification);
+    return () => window.removeEventListener('addNotification', handleNewNotification);
+  }, []);
 
   useEffect(() => {
     if ('geolocation' in navigator) {
@@ -68,18 +86,11 @@ export default function SidebarLayout({ children }: Readonly<SidebarLayoutProps>
   // Dynamic Navigation based on Role
   const getNavItems = () => {
     const role = user?.role || 'user'
-    
-    if (role === 'admin') {
-      return [
-        { label: 'Admin Portal', path: '/admin' },
-        { label: 'Platform Bookings', path: '/admin' },
-        { label: 'Settings', path: '/admin' }
-      ]
-    }
 
     if (role === 'technician') {
       return [
         { label: t('nav.pro_console'), path: '/technician/dashboard' },
+        { label: t('nav.available_jobs'), path: '/technician/available-jobs' },
         { label: t('nav.my_profile'), path: '/technician/profile' },
         { label: t('nav.settings'), path: '/technician/settings' }
       ]
@@ -88,6 +99,7 @@ export default function SidebarLayout({ children }: Readonly<SidebarLayoutProps>
     return [
       { label: t('nav.dashboard'), path: '/client/dashboard' },
       { label: t('nav.ai_diagnosis'), path: '/client/diagnose' },
+      { label: t('nav.installations', 'INSTALLATIONS'), path: '/client/installations' },
       { label: t('nav.book_pro'), path: '/client/booking' },
       { label: t('nav.home_health'), path: '/client/home-health' },
       { label: t('nav.properties'), path: '/client/profile' },
@@ -97,11 +109,10 @@ export default function SidebarLayout({ children }: Readonly<SidebarLayoutProps>
 
   const navItems = getNavItems()
 
-  const handleRoleChange = async (role: 'user' | 'technician' | 'admin') => {
+  const handleRoleChange = async (role: 'user' | 'technician') => {
     setProfileDropdownOpen(false)
     await loginMock(role)
-    if (role === 'admin') navigate('/admin')
-    else if (role === 'technician') navigate('/technician/dashboard')
+    if (role === 'technician') navigate('/technician/dashboard')
     else navigate('/client/dashboard')
   }
 
@@ -204,7 +215,7 @@ export default function SidebarLayout({ children }: Readonly<SidebarLayoutProps>
                 className="p-1.5 rounded-full hover:bg-muted transition relative text-foreground"
               >
                 <Bell className="w-4 h-4" />
-                <span className="absolute top-1 right-1 w-1.5 h-1.5 bg-accent rounded-full"></span>
+                <span className="absolute top-1 right-1 w-1.5 h-1.5 bg-accent rounded-full animate-pulse"></span>
               </button>
 
               <AnimatePresence>
@@ -220,14 +231,12 @@ export default function SidebarLayout({ children }: Readonly<SidebarLayoutProps>
                     >
                       <h3 className="font-bold text-xs mb-3 uppercase tracking-wider">Notifications</h3>
                       <div className="flex flex-col gap-2 max-h-60 overflow-y-auto text-xs font-semibold text-muted-foreground">
-                        <div className="p-2 bg-muted/40 border border-border rounded-lg">
-                          <p className="text-foreground">🛠️ Booking Confirmed</p>
-                          <p className="text-[10px] mt-0.5">Technician Rajesh will arrive at 10:00 AM.</p>
-                        </div>
-                        <div className="p-2 bg-muted/40 border border-border rounded-lg">
-                          <p className="text-foreground">💡 Smart Sensor Warning</p>
-                          <p className="text-[10px] mt-0.5">Energy overload threshold warnings flagged.</p>
-                        </div>
+                        {notifications.map(notif => (
+                          <div key={notif.id} className="p-2 bg-muted/40 border border-border rounded-lg">
+                            <p className="text-foreground">{notif.title}</p>
+                            <p className="text-[10px] mt-0.5">{notif.message}</p>
+                          </div>
+                        ))}
                       </div>
                     </motion.div>
                   </>
@@ -284,14 +293,6 @@ export default function SidebarLayout({ children }: Readonly<SidebarLayoutProps>
                           {user.role === 'technician' && <span className="w-1.5 h-1.5 bg-primary rounded-full" />}
                         </button>
 
-                        <button
-                          onClick={() => handleRoleChange('admin')}
-                          className={`w-full text-left px-4 py-2 text-xs font-bold hover:bg-muted transition flex items-center justify-between ${user.role === 'admin' ? 'text-primary' : ''}`}
-                        >
-                          Platform Admin
-                          {user.role === 'admin' && <span className="w-1.5 h-1.5 bg-primary rounded-full" />}
-                        </button>
-
                         <div className="border-t border-border my-1" />
 
                         <button
@@ -312,14 +313,14 @@ export default function SidebarLayout({ children }: Readonly<SidebarLayoutProps>
 
         {/* Dynamic Centered Navigation Sub-Links */}
         <nav className="border-t border-border bg-secondary/40">
-          <div className="max-w-4xl mx-auto px-6 py-2.5 flex justify-center gap-8 md:gap-12 eyebrow text-foreground/80">
+          <div className="max-w-5xl mx-auto px-6 py-3 flex justify-center gap-6 md:gap-8 text-[11px] md:text-xs font-bold uppercase tracking-wider text-foreground/80">
             {navItems.map((item) => {
               const isActive = location.pathname === item.path
               return (
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`transition hover:text-accent ${isActive ? 'text-primary border-b-2 border-accent pb-0.5' : ''}`}
+                  className={`transition whitespace-nowrap hover:text-accent ${isActive ? 'text-primary border-b-2 border-accent pb-0.5' : ''}`}
                 >
                   {item.label}
                 </Link>
@@ -330,7 +331,7 @@ export default function SidebarLayout({ children }: Readonly<SidebarLayoutProps>
       </header>
 
       {/* ── Main View Container ── */}
-      <main className="flex-1 max-w-6xl w-full mx-auto p-6 md:p-10 z-10">
+      <main className="flex-1 max-w-[1440px] w-full mx-auto p-6 md:p-10 z-10">
         {children}
       </main>
 

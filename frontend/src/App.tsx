@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from "motion/react";
 
 import Home from "./pages/Home";
 import Solutions from "./pages/Solutions";
-import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
 
 import ClientDashboard from "./pages/client/Dashboard";
@@ -12,10 +11,12 @@ import ClientBooking from "./pages/client/Booking";
 import ClientHomeHealth from "./pages/client/HomeHealth";
 import ClientProfile from "./pages/client/Profile";
 import ClientSettings from "./pages/client/Settings";
+import Installations from "./pages/client/Installations";
 
 import TechnicianDashboard from "./pages/technician/TechnicianDashboard";
 import TechnicianProfile from "./pages/technician/TechnicianProfile";
 import TechnicianSettings from "./pages/technician/TechnicianSettings";
+import AvailableJobs from "./pages/technician/AvailableJobs";
 
 function App() {
   const location = useLocation();
@@ -36,6 +37,7 @@ function App() {
           {/* Client Portal */}
           <Route path="/client/dashboard" element={<ClientDashboard />} />
           <Route path="/client/diagnose" element={<ClientDiagnose />} />
+          <Route path="/client/installations" element={<Installations />} />
           <Route path="/client/booking" element={<ClientBooking />} />
           <Route path="/client/home-health" element={<ClientHomeHealth />} />
           <Route path="/client/profile" element={<ClientProfile />} />
@@ -43,15 +45,14 @@ function App() {
 
           {/* Technician Portal */}
           <Route path="/technician/dashboard" element={<TechnicianDashboard />} />
+          <Route path="/technician/available-jobs" element={<AvailableJobs />} />
           <Route path="/technician/profile" element={<TechnicianProfile />} />
           <Route path="/technician/settings" element={<TechnicianSettings />} />
-
-          {/* Admin Portal */}
-          <Route path="/admin" element={<Admin />} />
 
           {/* Legacy path redirects */}
           <Route path="/dashboard" element={<Navigate to="/client/dashboard" replace />} />
           <Route path="/diagnose" element={<Navigate to="/client/diagnose" replace />} />
+          <Route path="/installations" element={<Navigate to="/client/installations" replace />} />
           <Route path="/booking" element={<Navigate to="/client/booking" replace />} />
           <Route path="/home-health" element={<Navigate to="/client/home-health" replace />} />
           <Route path="/profile" element={<Navigate to="/client/profile" replace />} />
